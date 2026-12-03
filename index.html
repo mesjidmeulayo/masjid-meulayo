@@ -87,6 +87,15 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
 .income{color:#087a43;font-weight:bold}
 .expense{color:#b42318;font-weight:bold}
 .finance-note{font-size:13px;color:#69736c;margin-top:15px}
+
+/* Struktur pengurus */
+.pengurus-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pengurus-card{background:white;padding:25px 18px;border-radius:10px;text-align:center;border-bottom:4px solid var(--gold);box-shadow:0 5px 20px #0000000c}
+.pengurus-symbol{width:65px;height:65px;margin:0 auto 15px;border-radius:50%;background:#edf3ee;color:var(--green);display:grid;place-items:center;font-size:29px}
+.pengurus-card h3{font-size:17px;color:var(--green);margin-bottom:7px}
+.pengurus-card .jabatan{font-size:13px;color:#a27c32;font-weight:bold}
+.pengurus-card .periode{font-size:12px;color:#7b857e;margin-top:8px}
+.pengurus-status{padding:16px;background:#fff4d9;border:1px solid #ead49b;border-radius:8px;text-align:center;color:#765719}
 @media(max-width:760px){
  .menu-btn{display:block}
  nav{display:none;position:absolute;top:72px;left:0;width:100%;background:var(--green);padding:18px 22px;flex-direction:column;align-items:flex-start;gap:17px}
@@ -100,6 +109,7 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  section{padding:55px 18px}
  .section-head h2{font-size:29px}
  .finance-summary{grid-template-columns:1fr}
+ .pengurus-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -117,6 +127,7 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
    <a href="#kegiatan" onclick="closeMenu()">KEGIATAN</a>
    <a href="#berita" onclick="closeMenu()">BERITA</a>
    <a href="#galeri" onclick="closeMenu()">GALERI</a>
+   <a href="#pengurus" onclick="closeMenu()">PENGURUS</a>
    <a href="#keuangan" onclick="closeMenu()">KEUANGAN</a>
    <a href="#donasi" onclick="closeMenu()">INFAK</a>
    <a href="#kontak" onclick="closeMenu()">KONTAK</a>
@@ -182,6 +193,18 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  <div class="container">
   <div class="section-head"><small>DOKUMENTASI</small><h2>Galeri Masjid</h2><p>Dokumentasi kegiatan dan lingkungan masjid.</p></div>
   <div class="gallery" id="galleryList"><p class="news-empty">Memuat galeri...</p></div>
+ </div>
+</section>
+
+<section class="light" id="pengurus">
+ <div class="container">
+  <div class="section-head">
+   <small>AMANAH DAN PENGABDIAN</small>
+   <h2>Struktur Pengurus Masjid</h2>
+   <p>Susunan pengurus Masjid Jamik Al-Munawwarah Meulayo.</p>
+  </div>
+  <div id="pengurusStatus" class="pengurus-status">Memuat data pengurus...</div>
+  <div class="pengurus-grid" id="pengurusList" style="margin-top:22px"></div>
  </div>
 </section>
 
@@ -329,6 +352,42 @@ async function loadGallery(){
  }
 }
 
+/* Memuat struktur pengurus dari Pages CMS */
+async function loadPengurus(){
+ const list=document.getElementById("pengurusList");
+ const status=document.getElementById("pengurusStatus");
+ try{
+  const response=await fetch("./data/pengurus.json?update="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const records=await response.json();
+  if(!Array.isArray(records))throw new Error("Format data pengurus salah");
+
+  const published=records
+   .filter(item=>isPublished(item) && String(item.name||"").trim()!=="")
+   .sort((a,b)=>(Number(a.order)||99)-(Number(b.order)||99));
+
+  if(!published.length){
+   status.textContent="Data struktur pengurus sedang disiapkan. Informasi akan ditampilkan setelah nama pengurus dikonfirmasi dan diterbitkan oleh admin.";
+   list.innerHTML="";
+   return;
+  }
+
+  status.style.display="none";
+  list.innerHTML=published.map(item=>
+   '<article class="pengurus-card">'+
+    '<div class="pengurus-symbol">👤</div>'+
+    '<h3>'+escapeHTML(item.name)+'</h3>'+
+    '<div class="jabatan">'+escapeHTML(item.position||"Pengurus Masjid")+'</div>'+
+    (item.period?'<div class="periode">Masa jabatan: '+escapeHTML(item.period)+'</div>':'')+
+   '</article>'
+  ).join("");
+ }catch(error){
+  console.error("Gagal memuat pengurus:",error);
+  status.textContent="Data pengurus belum dapat dimuat. Periksa file data/pengurus.json.";
+  list.innerHTML="";
+ }
+}
+
 function dateOnly(value){
  if(!value)return null;
  const parts=String(value).slice(0,10).split("-");
@@ -388,12 +447,10 @@ async function loadFinance(){
   }else{
    status.textContent="Menunggu Rekap Bendahara: saldo kas awal belum dimasukkan atau diverifikasi. Angka saldo belum ditampilkan.";
   }
-
   const friday=mostRecentFriday();
   const today=new Date();
   const dateLabel=friday.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
   document.getElementById("weekLabel").textContent="Periode Jumat, "+dateLabel+" sampai hari ini.";
-
   const sorted=published.slice().sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
   const weekly=sorted.filter(item=>{
    const date=dateOnly(item.date);
@@ -401,13 +458,12 @@ async function loadFinance(){
   });
   document.getElementById("weeklyTransactions").innerHTML=weekly.length?
    weekly.map(transactionRow).join(""):'<tr><td colspan="4">Belum ada transaksi pada pekan ini.</td></tr>';
-
   const all=sorted.filter(item=>typeOf(item)!=="saldo awal");
   document.getElementById("allTransactions").innerHTML=all.length?
    all.map(transactionRow).join(""):'<tr><td colspan="4">Belum ada transaksi yang diterbitkan.</td></tr>';
  }catch(error){
   console.error("Gagal memuat keuangan:",error);
-  status.textContent="Laporan belum dapat dimuat. Periksa file data/keuangan.json dan konfigurasi Pages CMS.";
+  status.textContent="Laporan belum dapat dimuat. Periksa data/keuangan.json dan konfigurasi Pages CMS.";
   document.getElementById("weeklyTransactions").innerHTML='<tr><td colspan="4">Data belum tersedia.</td></tr>';
   document.getElementById("allTransactions").innerHTML='<tr><td colspan="4">Data belum tersedia.</td></tr>';
  }
@@ -425,6 +481,7 @@ function sendMessage(event){
  const text="Assalamu'alaikum, saya "+name+"\nNomor HP: "+phone+"\nPesan: "+message;
  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text),"_blank","noopener");
 }
+
 document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("waButton").addEventListener("click",function(event){
  if(WHATSAPP.includes("X")){
@@ -434,8 +491,10 @@ document.getElementById("waButton").addEventListener("click",function(event){
   this.href="https://wa.me/"+WHATSAPP;
  }
 });
+
 loadNews();
 loadGallery();
+loadPengurus();
 loadFinance();
 </script>
 </body>

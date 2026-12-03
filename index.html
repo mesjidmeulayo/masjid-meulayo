@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b2b">
+<meta name="description" content="Website resmi Masjid Jamik Al-Munawwarah Meulayo. Informasi masjid, kegiatan keagamaan, pembangunan dan infak.">
+<title>Masjid Jamik Al-Munawwarah Meulayo</title>
+
+<style>
+:root {
+  --green:#073b2b;
+  --green2:#0d6045;
+  --gold:#d6b56d;
+  --cream:#f7f5ed;
+  --white:#fff;
+  --text:#26352d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--text);
+  line-height:1.7;
+  background:#fff;
+}
+a{text-decoration:none;color:inherit}
+header{
+  background:var(--green);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 3px 15px #0002;
+}
+.nav{
+  max-width:1150px;
+  margin:auto;
+  padding:12px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+  width:48px;height:48px;border:2px solid var(--gold);
+  border-radius:50%;display:grid;place-items:center;
+  color:var(--gold);font-size:25px;
+}
+.brand strong{display:block;font-size:15px}
+.brand small{color:#e5d8b7;font-size:11px}
+nav{display:flex;gap:20px;align-items:center}
+nav a{font-size:13px;font-weight:bold}
+nav a:hover{color:var(--gold)}
+.menu-btn{
+  display:none;background:none;color:white;
+  border:1px solid #ffffff66;padding:7px 12px;
+  border-radius:5px;font-size:20px;
+}
+.hero{
+  min-height:540px;
+  display:flex;
+  align-items:center;
+  color:white;
+  background:
+  linear-gradient(90deg,#04291feF,#063d2bc9,#063d2b55),
+  url('https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=1800&q=85')
+  center/cover;
+}
+.hero-content{
+  max-width:1150px;margin:auto;padding:90px 25px;width:100%;
+}
+.eyebrow{
+  color:var(--gold);letter-spacing:3px;
+  font-size:12px;font-weight:bold;
+}
+.hero h1{
+  font-family:Georgia,serif;
+  font-size:clamp(36px,6vw,65px);
+  line-height:1.15;margin:18px 0;
+  max-width:750px;
+}
+.hero p{max-width:600px;color:#eee;font-size:16px}
+.btn{
+  display:inline-block;padding:12px 22px;
+  border-radius:5px;font-weight:bold;
+  margin:22px 8px 0 0;
+  background:var(--gold);color:#183526;
+}
+.btn-outline{
+  border:1px solid white;color:white;
+  background:transparent;
+}
+section{padding:75px 20px}
+.container{max-width:1100px;margin:auto}
+.section-head{text-align:center;margin-bottom:38px}
+.section-head small{color:#a27c32;font-weight:bold;letter-spacing:2px}
+.section-head h2{
+  color:var(--green);font-family:Georgia,serif;
+  font-size:34px;margin:8px 0;
+}
+.section-head p{color:#69736c}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:40px;align-items:center;
+}
+.about-img{
+  width:100%;height:350px;object-fit:cover;
+  border-radius:10px;
+}
+.about-text h3{
+  font-family:Georgia,serif;color:var(--green);
+  font-size:27px;margin-bottom:15px;
+}
+.about-text p{margin-bottom:14px;color:#56645c}
+.light{background:var(--cream)}
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+}
+.card{
+  background:white;border-radius:9px;overflow:hidden;
+  box-shadow:0 5px 20px #0000000c;
+}
+.card img{width:100%;height:190px;object-fit:cover}
+.card-body{padding:20px}
+.card-body small{color:#a27c32;font-weight:bold}
+.card-body h3{color:var(--green);margin:7px 0}
+.card-body p{font-size:14px;color:#68746c}
+.info-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.info{
+  padding:25px;text-align:center;
+  background:white;border-radius:8px;
+  border-bottom:3px solid var(--gold);
+}
+.info .symbol{font-size:32px}
+.info h3{color:var(--green);margin:8px 0}
+.info p{font-size:14px;color:#69736c}
+.donation{
+  background:linear-gradient(120deg,#063b2b,#0d6045);
+  color:white;text-align:center;
+}
+.donation h2{
+  font-family:Georgia,serif;font-size:36px;
+  color:var(--gold);margin-bottom:12px;
+}
+.donation p{max-width:700px;margin:0 auto;color:#e5eee8}
+.donation-box{
+  max-width:650px;margin:28px auto 0;
+  padding:25px;background:#ffffff12;
+  border:1px solid #ffffff35;border-radius:10px;
+}
+.donation-box h3{color:var(--gold)}
+.donation-box p{margin-top:8px}
+.gold{color:var(--gold);font-weight:bold}
+.gallery{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.gallery img{
+  width:100%;height:210px;object-fit:cover;
+  border-radius:7px;
+}
+.search{
+  display:block;width:100%;max-width:450px;
+  margin:0 auto 25px;padding:13px;
+  border:1px solid #ddd;border-radius:6px;
+  font-size:15px;
+}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:35px;
+}
+.contact-grid h3{color:var(--green);margin-bottom:10px}
+.contact-grid p{margin-bottom:12px;color:#59665e}
+.contact-form input,.contact-form textarea{
+  width:100%;padding:13px;margin-bottom:12px;
+  border:1px solid #ddd;border-radius:5px;
+  font:inherit;
+}
+.contact-form textarea{height:110px}
+.contact-form button{
+  border:0;cursor:pointer;font-size:15px;
+}
+footer{
+  background:#04271d;color:#dce8df;
+  padding:35px 20px;text-align:center;
+}
+footer strong{color:var(--gold)}
+footer small{display:block;margin-top:10px;color:#aebdb3}
+.wa{
+  position:fixed;right:20px;bottom:20px;
+  background:#20b866;color:white;
+  padding:12px 17px;border-radius:40px;
+  box-shadow:0 4px 15px #0003;
+  z-index:99;font-weight:bold;
+}
+@media(max-width:760px){
+  .menu-btn{display:block}
+  nav{
+    display:none;position:absolute;top:72px;left:0;
+    width:100%;background:var(--green);
+    padding:18px 22px;flex-direction:column;
+    align-items:flex-start;gap:17px;
+  }
+  nav.open{display:flex}
+  .hero{min-height:490px}
+  .hero-content{padding:70px 22px}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .cards,.info-grid{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .gallery img{height:150px}
+  section{padding:55px 18px}
+  .section-head h2{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="nav">
+  <a class="brand" href="#home">
+   <div class="logo">۞</div>
+   <div>
+    <strong>MASJID MEULAYO</strong>
+    <small>Al-Munawwarah</small>
+   </div>
+  </a>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <nav id="navMenu">
+   <a href="#home" onclick="closeMenu()">BERANDA</a>
+   <a href="#profil" onclick="closeMenu()">PROFIL</a>
+   <a href="#kegiatan" onclick="closeMenu()">KEGIATAN</a>
+   <a href="#berita" onclick="closeMenu()">BERITA</a>
+   <a href="#galeri" onclick="closeMenu()">GALERI</a>
+   <a href="#donasi" onclick="closeMenu()">INFAK</a>
+   <a href="#kontak" onclick="closeMenu()">KONTAK</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="eyebrow">MASJID JAMIK AL-MUNAWWARAH</div>
+  <h1>Rumah Ibadah,<br>Pusat Persatuan Umat</h1>
+  <p>
+   Selamat datang di website resmi Masjid Jamik
+   Al-Munawwarah Meulayo. Mari bersama memakmurkan
+   masjid, mempererat ukhuwah dan membangun generasi
+   yang beriman.
+  </p>
+  <a class="btn" href="#profil">Kenali Masjid Kami</a>
+  <a class="btn btn-outline" href="#donasi">Dukung Pembangunan</a>
+ </div>
+</section>
+
+<section id="profil">
+ <div class="container about-grid">
+  <img class="about-img"
+   src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1000&q=85"
+   alt="Arsitektur masjid">
+  <div class="about-text">
+   <div class="eyebrow">TENTANG KAMI</div>
+   <h3>Masjid Jamik Al-Munawwarah Meulayo</h3>
+   <p>
+    Masjid Jamik Al-Munawwarah merupakan pusat ibadah
+    dan kegiatan keagamaan masyarakat Kemukiman Meulayo,
+    Kecamatan Blang Bintang, Kabupaten Aceh Besar.
+   </p>
+   <p>
+    Masjid menjadi tempat untuk memperkuat ukhuwah
+    Islamiyah, membina generasi muda, melaksanakan
+    pendidikan agama dan membangun kepedulian sosial.
+   </p>
+   <p>
+    Website ini hadir sebagai sarana informasi,
+    komunikasi dan transparansi kegiatan masjid.
+   </p>
+   <a href="#kegiatan" class="btn">Lihat Kegiatan</a>
+  </div>
+ </div>
+</section>
+
+<section class="light">
+ <div class="container">
+  <div class="section-head">
+   <small>ARAH DAN TUJUAN</small>
+   <h2>Visi dan Misi</h2>
+   <p>Melangkah bersama untuk memakmurkan rumah Allah.</p>
+  </div>
+  <div class="info-grid">
+   <div class="info">
+    <div class="symbol">🕌</div>
+    <h3>Visi</h3>
+    <p>Menjadikan masjid sebagai pusat ibadah, pendidikan,
+    persatuan dan kemaslahatan umat.</p>
+   </div>
+   <div class="info">
+    <div class="symbol">📖</div>
+    <h3>Pendidikan</h3>
+    <p>Mengembangkan kegiatan pengajian, pembinaan
+    generasi muda dan pendidikan Islam.</p>
+   </div>
+   <div class="info">
+    <div class="symbol">🤝</div>
+    <h3>Kebersamaan</h3>
+    <p>Memperkuat persaudaraan dan kepedulian
+    sosial masyarakat.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="kegiatan">
+ <div class="container">
+  <div class="section-head">
+   <small>PROGRAM MASJID</small>
+   <h2>Kegiatan Keagamaan</h2>
+   <p>Program untuk menghidupkan masjid dan masyarakat.</p>
+  </div>
+  <div class="cards">
+   <article class="card">
+    <img src="https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=800&q=85" alt="Pengajian Al-Quran">
+    <div class="card-body">
+     <small>IBADAH</small>
+     <h3>Pengajian dan Pendidikan</h3>
+     <p>Kegiatan belajar Al-Qur'an, pengajian dan
+     pembinaan keislaman masyarakat.</p>
+    </div>
+   </article>
+   <article class="card">
+    <img src="https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=800&q=85" alt="Kegiatan masjid">
+    <div class="card-body">
+     <small>KEAGAMAAN</small>
+     <h3>Program Hari Besar Islam</h3>
+     <p>Peringatan hari besar Islam dan kegiatan
+     dakwah bersama masyarakat.</p>
+    </div>
+   </article>
+   <article class="card">
+    <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?auto=format&fit=crop&w=800&q=85" alt="Kegiatan sosial">
+    <div class="card-body">
+     <small>SOSIAL</small>
+     <h3>Kepedulian Umat</h3>
+     <p>Mengembangkan semangat sedekah, gotong royong
+     dan kepedulian kepada sesama.</p>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="light" id="berita">
+ <div class="container">
+  <div class="section-head">
+   <small>INFORMASI TERKINI</small>
+   <h2>Berita dan Pengumuman</h2>
+   <p>Informasi kegiatan dan perkembangan Masjid Meulayo.</p>
+  </div>
+  <input id="searchNews" class="search"
+   type="search" placeholder="Cari berita atau pengumuman..."
+   oninput="searchNews()">
+
+  <div class="cards" id="newsList">
+   <article class="card news">
+    <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=800&q=85" alt="Masjid">
+    <div class="card-body">
+     <small>PENGUMUMAN</small>
+     <h3>Informasi Kegiatan Masjid</h3>
+     <p>Informasi jadwal dan kegiatan masjid akan
+     diumumkan melalui halaman ini.</p>
+    </div>
+   </article>
+   <article class="card news">
+    <img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=800&q=85" alt="Al Quran">
+    <div class="card-body">
+     <small>KEAGAMAAN</small>
+     <h3>Memakmurkan Masjid Bersama</h3>
+     <p>Mengajak masyarakat untuk meramaikan masjid
+     dengan ibadah dan kegiatan positif.</p>
+    </div>
+   </article>
+   <article class="card news">
+    <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=800&q=85" alt="Donasi">
+    <div class="card-body">
+     <small>PEMBANGUNAN</small>
+     <h3>Program Pembangunan Masjid</h3>
+     <p>Informasi program pembangunan dan kebutuhan
+     masjid akan diperbarui di sini.</p>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="galeri">
+ <div class="container">
+  <div class="section-head">
+   <small>DOKUMENTASI</small>
+   <h2>Galeri Masjid</h2>
+   <p>Dokumentasi kegiatan dan lingkungan masjid.</p>
+  </div>
+  <div class="gallery">
+   <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=700&q=85" alt="Masjid">
+   <img src="https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=700&q=85" alt="Arsitektur">
+   <img src="https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=700&q=85" alt="Interior masjid">
+   <img src="https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=700&q=85" alt="Al Quran">
+   <img src="https://images.unsplash.com/photo-1542816417-0983c9c9ad53?auto=format&fit=crop&w=700&q=85" alt="Kegiatan belajar">
+   <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=700&q=85" alt="Kegiatan sosial">
+  </div>
+ </div>
+</section>
+
+<section class="donation" id="donasi">
+ <div class="container">
+  <div class="eyebrow">INFAK DAN SEDEKAH</div>
+  <h2>Mari Bersama Memakmurkan Masjid</h2>
+  <p>
+   Setiap infak dan sedekah merupakan bentuk kepedulian
+   untuk mendukung kegiatan ibadah, pendidikan dan
+   pembangunan Masjid Jamik Al-Munawwarah Meulayo.
+  </p>
+  <div class="donation-box">
+   <h3>Salurkan Infak dan Sedekah</h3>
+   <p>Informasi rekening resmi masjid akan dicantumkan
+   setelah diverifikasi oleh pengurus BKM.</p>
+   <p class="gold">Hubungi pengurus untuk konfirmasi donasi.</p>
+   <a href="#kontak" class="btn">Hubungi Pengurus</a>
+  </div>
+ </div>
+</section>
+
+<section id="kontak">
+ <div class="container">
+  <div class="section-head">
+   <small>HUBUNGI KAMI</small>
+   <h2>Kontak Masjid</h2>
+   <p>Silakan hubungi pengurus untuk informasi dan komunikasi.</p>
+  </div>
+  <div class="contact-grid">
+   <div>
+    <h3>Masjid Jamik Al-Munawwarah</h3>
+    <p>📍 Kemukiman Meulayo, Kecamatan Blang Bintang,
+    Kabupaten Aceh Besar, Aceh, Indonesia.</p>
+    <p>🕌 Pengurus: Badan Kemakmuran Masjid (BKM)</p>
+    <p>📞 WhatsApp: Lengkapi nomor resmi pengurus.</p>
+    <p>✉️ Email: Lengkapi alamat email masjid.</p>
+   </div>
+   <form class="contact-form" onsubmit="sendMessage(event)">
+    <input id="sender" required placeholder="Nama Anda">
+    <input id="phone" required placeholder="Nomor HP">
+    <textarea id="message" required placeholder="Tuliskan pesan Anda"></textarea>
+    <button class="btn" type="submit">Kirim Pesan WhatsApp</button>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <strong>MASJID JAMIK AL-MUNAWWARAH MEULAYO</strong>
+ <p>Rumah Ibadah, Pusat Persatuan Umat.</p>
+ <small>© <span id="year"></span> Masjid Meulayo. Hak cipta dilindungi.</small>
+</footer>
+
+<a class="wa" href="https://wa.me/628XXXXXXXXXX"
+ target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+// GANTI nomor ini dengan nomor WhatsApp resmi pengurus.
+// Gunakan format 62, tanpa tanda + atau angka 0 di depan.
+const WHATSAPP = "628XXXXXXXXXX";
+
+function toggleMenu(){
+ document.getElementById("navMenu").classList.toggle("open");
+}
+function closeMenu(){
+ document.getElementById("navMenu").classList.remove("open");
+}
+function searchNews(){
+ const q=document.getElementById("searchNews").value.toLowerCase();
+ document.querySelectorAll(".news").forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(q)?"block":"none";
+ });
+}
+function sendMessage(e){
+ e.preventDefault();
+ if(WHATSAPP.includes("X")){
+  alert("Nomor WhatsApp pengurus belum diatur. Silakan hubungi pengurus masjid.");
+  return;
+ }
+ const name=document.getElementById("sender").value;
+ const phone=document.getElementById("phone").value;
+ const msg=document.getElementById("message").value;
+ const text="Assalamu'alaikum, saya "+name+
+ "\nNomor HP: "+phone+"\nPesan: "+msg;
+ window.open("https://wa.me/"+WHATSAPP+
+ "?text="+encodeURIComponent(text),"_blank");
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>

@@ -4,6 +4,6 @@
     "transaction_type": "pemasukan",
     "description": "ujicoba web",
     "amount": 2000000,
-    "published": true
+    "published": false
   }
 ]

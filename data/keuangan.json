@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "date": "2026-12-03",
+    "transaction_type": "pemasukan",
+    "description": "ujicoba web",
+    "amount": 2000000,
+    "published": true
+  }
+]

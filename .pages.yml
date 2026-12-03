@@ -14,27 +14,45 @@ content:
         label: Judul Berita
         type: string
         required: true
-
       - name: date
         label: Tanggal
         type: date
-
       - name: category
         label: Kategori
         type: string
-
       - name: image
         label: Foto Berita
         type: image
-
       - name: excerpt
         label: Ringkasan
         type: text
-
       - name: body
         label: Isi Berita
         type: rich-text
-
       - name: published
         label: Status Terbit
+        type: boolean
+
+  - name: galeri
+    label: Galeri Foto Masjid
+    type: file
+    path: data/galeri.json
+    list: true
+    fields:
+      - name: title
+        label: Judul Foto
+        type: string
+        required: true
+      - name: date
+        label: Tanggal Kegiatan
+        type: date
+      - name: image
+        label: Unggah Foto
+        type: image
+        required: true
+      - name: description
+        label: Keterangan Foto
+        type: text
+      - name: published
+        label: Tampilkan di Website
         type: boolean

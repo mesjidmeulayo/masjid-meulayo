@@ -1,0 +1,39 @@
+
+media:
+  input: uploads
+  output: /masjid-meulayo/uploads
+
+content:
+  - name: berita
+    label: Berita Masjid
+    type: file
+    path: data/berita.json
+    list: true
+    fields:
+      - name: title
+        label: Judul Berita
+        type: string
+
+      - name: date
+        label: Tanggal
+        type: date
+
+      - name: category
+        label: Kategori
+        type: string
+
+      - name: image
+        label: Foto Berita
+        type: image
+
+      - name: excerpt
+        label: Ringkasan Berita
+        type: text
+
+      - name: body
+        label: Isi Berita
+        type: rich-text
+
+      - name: published
+        label: Terbitkan Berita
+        type: boolean

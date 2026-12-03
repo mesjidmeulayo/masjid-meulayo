@@ -1,4 +1,3 @@
-
 media:
   input: uploads
   output: /masjid-meulayo/uploads
@@ -13,27 +12,21 @@ content:
       - name: title
         label: Judul Berita
         type: string
-
       - name: date
         label: Tanggal
         type: date
-
       - name: category
         label: Kategori
         type: string
-
       - name: image
         label: Foto Berita
         type: image
-
       - name: excerpt
-        label: Ringkasan Berita
+        label: Ringkasan
         type: text
-
       - name: body
         label: Isi Berita
         type: rich-text
-
       - name: published
-        label: Terbitkan Berita
+        label: Status Terbit
         type: boolean

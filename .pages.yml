@@ -68,7 +68,7 @@ content:
         type: date
         required: true
       - name: transaction_type
-        label: Jenis Transaksi (Pemasukan/Pengeluaran)
+        label: Jenis Transaksi (Pemasukan/Pengeluaran/Saldo Awal)
         type: string
         required: true
       - name: description
@@ -79,6 +79,29 @@ content:
         label: Jumlah Rupiah
         type: number
         required: true
+      - name: published
+        label: Tampilkan kepada Jamaah
+        type: boolean
+
+  - name: pengurus
+    label: Struktur Pengurus Masjid
+    type: file
+    path: data/pengurus.json
+    list: true
+    fields:
+      - name: position
+        label: Jabatan
+        type: string
+        required: true
+      - name: name
+        label: Nama Pengurus
+        type: string
+      - name: period
+        label: Masa Jabatan
+        type: string
+      - name: order
+        label: Urutan Tampilan
+        type: number
       - name: published
         label: Tampilkan kepada Jamaah
         type: boolean

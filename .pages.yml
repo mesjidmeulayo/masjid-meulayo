@@ -56,3 +56,29 @@ content:
       - name: published
         label: Tampilkan di Website
         type: boolean
+
+  - name: keuangan
+    label: Transparansi Keuangan
+    type: file
+    path: data/keuangan.json
+    list: true
+    fields:
+      - name: date
+        label: Tanggal Transaksi
+        type: date
+        required: true
+      - name: transaction_type
+        label: Jenis Transaksi (Pemasukan/Pengeluaran)
+        type: string
+        required: true
+      - name: description
+        label: Keterangan Transaksi
+        type: text
+        required: true
+      - name: amount
+        label: Jumlah Rupiah
+        type: number
+        required: true
+      - name: published
+        label: Tampilkan kepada Jamaah
+        type: boolean

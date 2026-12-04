@@ -117,19 +117,70 @@ section{padding:70px 20px}
 .gallery img{width:100%;height:210px;object-fit:cover;border-radius:7px}
 .gallery figcaption{font-size:13px;color:var(--muted);padding:5px}
 
+/* JADWAL SALAT MANDIRI */
 .prayer-section{background:var(--cream)}
 .prayer-box{
- max-width:850px;margin:auto;background:white;padding:20px;
+ max-width:850px;margin:auto;background:white;padding:24px;
  border-radius:12px;box-shadow:0 5px 20px #0000000c
 }
-.prayer-box iframe{
- width:100%;max-width:100%;height:400px;border:0;display:block
+.prayer-location{
+ text-align:center;color:var(--muted);font-size:13px;margin-bottom:18px
 }
+.prayer-date{
+ text-align:center;color:var(--green);font-weight:bold;font-size:17px
+}
+.prayer-hijri{
+ text-align:center;color:#98732f;font-size:13px;margin-bottom:20px
+}
+.prayer-grid{
+ display:grid;grid-template-columns:repeat(5,1fr);gap:10px
+}
+.prayer-item{
+ background:#f6f7f3;border:1px solid #e7eadf;
+ border-radius:9px;text-align:center;padding:17px 7px;
+ transition:.2s
+}
+.prayer-item span{
+ display:block;color:var(--muted);font-size:13px;font-weight:bold
+}
+.prayer-item strong{
+ display:block;color:var(--green);font-size:23px;margin-top:5px
+}
+.prayer-item.next{
+ background:var(--green);border-color:var(--gold);
+ box-shadow:0 3px 12px #073b2b22
+}
+.prayer-item.next span,.prayer-item.next strong{color:white}
+.prayer-item.next::after{
+ content:"SALAT BERIKUTNYA";display:block;color:var(--gold);
+ font-size:9px;font-weight:bold;margin-top:5px
+}
+.next-prayer{
+ margin-top:22px;padding:18px;background:#f6f2e6;
+ border-left:4px solid var(--gold);border-radius:7px;text-align:center
+}
+.next-prayer small{color:var(--muted);display:block}
+.next-prayer strong{
+ display:block;color:var(--green);font-size:20px;margin:4px 0
+}
+.countdown{
+ font-size:28px!important;letter-spacing:2px;
+ font-weight:bold;color:#98732f!important
+}
+.prayer-status{
+ text-align:center;color:var(--muted);font-size:13px;margin-top:15px;
+ min-height:22px
+}
+.prayer-refresh{
+ display:block;margin:16px auto 0;padding:10px 18px;
+ background:var(--green);color:white;border:0;border-radius:6px;
+ font-weight:bold;cursor:pointer
+}
+.prayer-refresh:disabled{opacity:.6;cursor:wait}
 .prayer-note{
- text-align:center;color:var(--muted);font-size:13px;margin-top:14px
+ text-align:center;color:var(--muted);font-size:12px;margin-top:15px
 }
-.prayer-link{
- display:block;text-align:center;margin-top:12px;
+.prayer-note a{
  color:var(--green2);font-weight:bold;text-decoration:underline
 }
 
@@ -221,8 +272,11 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  .gallery img{height:145px}
  section{padding:52px 18px}
  .section-head h2{font-size:28px}
- .prayer-box{padding:10px}
- .prayer-box iframe{height:420px}
+ .prayer-box{padding:14px}
+ .prayer-grid{grid-template-columns:repeat(2,1fr)}
+ .prayer-item:last-child{grid-column:1/-1}
+ .prayer-item strong{font-size:22px}
+ .countdown{font-size:24px!important}
 }
 </style>
 </head>
@@ -263,7 +317,7 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  </div>
 </section>
 
-<!-- JADWAL SALAT -->
+<!-- JADWAL SALAT MANDIRI -->
 <section class="prayer-section" id="jadwal">
  <div class="container">
   <div class="section-head">
@@ -271,21 +325,41 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
    <h2>Jadwal Salat</h2>
    <p>Jadwal salat untuk wilayah Blang Bintang, Aceh Besar.</p>
   </div>
+
   <div class="prayer-box">
-   <iframe
-    src="https://sihat.kemenag.go.id/widget/jadwal?wilayah=110623"
-    title="Jadwal Salat — SIHAT Kementerian Agama RI"
-    loading="eager"
-    style="width:100%;max-width:100%;height:400px;border:0;display:block"
-    referrerpolicy="no-referrer-when-downgrade">
-   </iframe>
-   <a class="prayer-link"
-    href="https://sihat.kemenag.go.id/widget/jadwal?wilayah=110623"
-    target="_blank" rel="noopener">
-    Buka Jadwal Salat SIHAT secara langsung
-   </a>
+   <div class="prayer-location">
+    <strong>📍 Blang Bintang, Aceh Besar, Aceh</strong>
+   </div>
+
+   <div class="prayer-date" id="prayerGregorian">Memuat tanggal...</div>
+   <div class="prayer-hijri" id="prayerHijri">Memuat tanggal Hijriah...</div>
+
+   <div class="prayer-grid" id="prayerGrid">
+    <div class="news-empty">Mengambil jadwal salat...</div>
+   </div>
+
+   <div class="next-prayer">
+    <small>WAKTU SALAT BERIKUTNYA</small>
+    <strong id="nextPrayerName">Sedang memuat...</strong>
+    <strong class="countdown" id="prayerCountdown">--:--:--</strong>
+    <small id="nextPrayerTime">Menunggu data jadwal</small>
+   </div>
+
+   <p class="prayer-status" id="prayerStatus" aria-live="polite">
+    Menghubungkan ke sumber data jadwal salat...
+   </p>
+
+   <button class="prayer-refresh" id="refreshPrayer" type="button" onclick="loadPrayerTimes(true)">
+    ↻ Perbarui Jadwal Salat
+   </button>
+
+   <p class="prayer-note">
+    Sumber perhitungan: AlAdhan API, metode Kementerian Agama RI (metode 20).
+    Waktu perlu dicocokkan dengan jadwal resmi Kemenag setempat.
+    <br>
+    <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener">Dokumentasi sumber data</a>
+   </p>
   </div>
-  <p class="prayer-note">Sumber jadwal: SIHAT Kementerian Agama Republik Indonesia.</p>
  </div>
 </section>
 
@@ -459,6 +533,18 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
 const WHATSAPP = "6285206648762";
 const ACCOUNT = "7385702129";
 
+/* KONFIGURASI JADWAL SALAT */
+const PRAYER_CONFIG = {
+ latitude: 5.55,
+ longitude: 95.4167,
+ method: 20,
+ school: 0,
+ timezone: "Asia/Jakarta"
+};
+
+let prayerTarget = null;
+let prayerTimer = null;
+
 function toggleMenu(){
  document.getElementById("navMenu").classList.toggle("open");
 }
@@ -489,6 +575,263 @@ async function getJSON(path){
  return await response.json();
 }
 
+/* FUNGSI TANGGAL WILAYAH ACEH */
+function getJakartaDateParts(date=new Date()){
+ const parts=new Intl.DateTimeFormat("en-GB",{
+  timeZone:PRAYER_CONFIG.timezone,
+  day:"2-digit",month:"2-digit",year:"numeric"
+ }).formatToParts(date);
+
+ const result={};
+ parts.forEach(part=>{
+  if(part.type!=="literal") result[part.type]=part.value;
+ });
+ return result;
+}
+function getPrayerDateString(date=new Date()){
+ const p=getJakartaDateParts(date);
+ return p.day+"-"+p.month+"-"+p.year;
+}
+function getISODate(date=new Date()){
+ const p=getJakartaDateParts(date);
+ return p.year+"-"+p.month+"-"+p.day;
+}
+function getTomorrowISO(){
+ const p=getJakartaDateParts();
+ const next=new Date(Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day)+1));
+ return next.getUTCFullYear()+"-"+
+  String(next.getUTCMonth()+1).padStart(2,"0")+"-"+
+  String(next.getUTCDate()).padStart(2,"0");
+}
+function isoToApiDate(iso){
+ const parts=iso.split("-");
+ return parts[2]+"-"+parts[1]+"-"+parts[0];
+}
+function formatIndonesianDate(){
+ return new Intl.DateTimeFormat("id-ID",{
+  timeZone:PRAYER_CONFIG.timezone,
+  weekday:"long",day:"numeric",month:"long",year:"numeric"
+ }).format(new Date());
+}
+function cleanPrayerTime(value){
+ const match=String(value||"").match(/\d{1,2}:\d{2}/);
+ return match?match[0].padStart(5,"0"):"--:--";
+}
+
+/* AMBIL DATA JADWAL SALAT DARI ALADHAN */
+async function fetchPrayerDay(isoDate){
+ const date=isoToApiDate(isoDate);
+ const params=new URLSearchParams({
+  latitude:String(PRAYER_CONFIG.latitude),
+  longitude:String(PRAYER_CONFIG.longitude),
+  method:String(PRAYER_CONFIG.method),
+  school:String(PRAYER_CONFIG.school),
+  timezonestring:PRAYER_CONFIG.timezone
+ });
+
+ const url="https://api.aladhan.com/v1/timings/"+date+"?"+params.toString();
+ const response=await fetch(url,{cache:"no-store"});
+
+ if(!response.ok){
+  throw new Error("Server jadwal memberikan HTTP "+response.status);
+ }
+
+ const result=await response.json();
+
+ if(result.code!==200 || !result.data || !result.data.timings){
+  throw new Error(result.status||"Data jadwal tidak tersedia.");
+ }
+
+ return result.data;
+}
+
+function displayPrayerTimes(data){
+ const timings=data.timings;
+ const prayers=[
+  {key:"Fajr",label:"Subuh"},
+  {key:"Dhuhr",label:"Zuhur"},
+  {key:"Asr",label:"Asar"},
+  {key:"Maghrib",label:"Magrib"},
+  {key:"Isha",label:"Isya"}
+ ];
+
+ const grid=document.getElementById("prayerGrid");
+ grid.innerHTML=prayers.map(prayer=>
+  '<div class="prayer-item" id="prayer-'+prayer.key+'">'+
+   '<span>'+prayer.label+'</span>'+
+   '<strong>'+escapeHTML(cleanPrayerTime(timings[prayer.key]))+'</strong>'+
+  '</div>'
+ ).join("");
+
+ document.getElementById("prayerGregorian").textContent=
+  formatIndonesianDate();
+
+ const hijri=data.date && data.date.hijri;
+ if(hijri && hijri.day && hijri.month && hijri.year){
+  const monthName=hijri.month.en||hijri.month.ar||"";
+  document.getElementById("prayerHijri").textContent=
+   "Tanggal Hijriah: "+hijri.day+" "+monthName+" "+hijri.year+" H";
+ }else{
+  document.getElementById("prayerHijri").textContent=
+   "Tanggal Hijriah tidak tersedia dari sumber data.";
+ }
+
+ return prayers;
+}
+
+function buildPrayerDateTime(isoDate,time){
+ const safeTime=cleanPrayerTime(time);
+ if(safeTime==="--:--") return null;
+ return new Date(isoDate+"T"+safeTime+":00+07:00");
+}
+
+function setNextPrayer(todayData,tomorrowData){
+ const prayers=[
+  {key:"Fajr",label:"Subuh"},
+  {key:"Dhuhr",label:"Zuhur"},
+  {key:"Asr",label:"Asar"},
+  {key:"Maghrib",label:"Magrib"},
+  {key:"Isha",label:"Isya"}
+ ];
+
+ const todayISO=getISODate();
+ const tomorrowISO=getTomorrowISO();
+ const now=Date.now();
+
+ let upcoming=null;
+
+ for(const prayer of prayers){
+  const time=todayData.timings[prayer.key];
+  const target=buildPrayerDateTime(todayISO,time);
+  if(target && target.getTime()>now){
+   upcoming={
+    key:prayer.key,
+    label:prayer.label,
+    time:cleanPrayerTime(time),
+    date:todayISO,
+    target:target
+   };
+   break;
+  }
+ }
+
+ if(!upcoming){
+  const fajr=tomorrowData.timings.Fajr;
+  const target=buildPrayerDateTime(tomorrowISO,fajr);
+  if(target){
+   upcoming={
+    key:"Fajr",
+    label:"Subuh",
+    time:cleanPrayerTime(fajr),
+    date:tomorrowISO,
+    target:target
+   };
+  }
+ }
+
+ document.querySelectorAll(".prayer-item").forEach(item=>{
+  item.classList.remove("next");
+ });
+
+ if(upcoming && upcoming.date===todayISO){
+  const active=document.getElementById("prayer-"+upcoming.key);
+  if(active) active.classList.add("next");
+ }
+
+ prayerTarget=upcoming;
+
+ if(upcoming){
+  document.getElementById("nextPrayerName").textContent=upcoming.label;
+  document.getElementById("nextPrayerTime").textContent=
+   "Waktu: "+upcoming.time+" WIB";
+  updatePrayerCountdown();
+ }else{
+  document.getElementById("nextPrayerName").textContent="Belum tersedia";
+  document.getElementById("nextPrayerTime").textContent="Data waktu salat belum tersedia.";
+  document.getElementById("prayerCountdown").textContent="--:--:--";
+ }
+}
+
+function updatePrayerCountdown(){
+ const display=document.getElementById("prayerCountdown");
+ if(!display || !prayerTarget || !prayerTarget.target){
+  if(display) display.textContent="--:--:--";
+  return;
+ }
+
+ let difference=prayerTarget.target.getTime()-Date.now();
+
+ if(difference<=0){
+  display.textContent="00:00:00";
+  document.getElementById("prayerStatus").textContent=
+   "Waktu salat berikutnya telah tiba. Jadwal sedang diperbarui.";
+  return;
+ }
+
+ const totalSeconds=Math.floor(difference/1000);
+ const hours=Math.floor(totalSeconds/3600);
+ const minutes=Math.floor((totalSeconds%3600)/60);
+ const seconds=totalSeconds%60;
+
+ display.textContent=
+  String(hours).padStart(2,"0")+":"+
+  String(minutes).padStart(2,"0")+":"+
+  String(seconds).padStart(2,"0");
+}
+
+async function loadPrayerTimes(manual=false){
+ const button=document.getElementById("refreshPrayer");
+ const status=document.getElementById("prayerStatus");
+
+ if(button){
+  button.disabled=true;
+  button.textContent="Memuat jadwal...";
+ }
+ if(status){
+  status.textContent="Mengambil jadwal salat Blang Bintang...";
+ }
+
+ try{
+  const todayISO=getISODate();
+  const tomorrowISO=getTomorrowISO();
+
+  const results=await Promise.all([
+   fetchPrayerDay(todayISO),
+   fetchPrayerDay(tomorrowISO)
+  ]);
+
+  const todayData=results[0];
+  const tomorrowData=results[1];
+
+  displayPrayerTimes(todayData);
+  setNextPrayer(todayData,tomorrowData);
+
+  if(status){
+   status.textContent="Jadwal berhasil diperbarui. Terakhir diperbarui: "+
+    new Intl.DateTimeFormat("id-ID",{
+     timeZone:PRAYER_CONFIG.timezone,
+     hour:"2-digit",minute:"2-digit",second:"2-digit"
+    }).format(new Date())+" WIB.";
+  }
+ }catch(error){
+  console.error("Jadwal salat:",error);
+  if(status){
+   status.textContent="Jadwal belum dapat dimuat. Periksa koneksi internet atau tekan tombol perbarui.";
+  }
+  document.getElementById("prayerGrid").innerHTML=
+   '<p class="news-empty">Data jadwal salat belum dapat diambil. Silakan coba kembali.</p>';
+  document.getElementById("nextPrayerName").textContent="Data belum tersedia";
+  document.getElementById("nextPrayerTime").textContent="Silakan perbarui jadwal.";
+  document.getElementById("prayerCountdown").textContent="--:--:--";
+ }finally{
+  if(button){
+   button.disabled=false;
+   button.textContent="↻ Perbarui Jadwal Salat";
+  }
+ }
+}
+
+/* AGENDA KEGIATAN */
 async function loadActivities(){
  const list=document.getElementById("activityList");
  try{
@@ -522,6 +865,7 @@ async function loadActivities(){
  }
 }
 
+/* BERITA */
 async function loadNews(){
  const list=document.getElementById("newsList");
  try{
@@ -557,6 +901,7 @@ function searchNews(){
  });
 }
 
+/* GALERI */
 async function loadGallery(){
  const list=document.getElementById("galleryList");
  try{
@@ -576,6 +921,7 @@ async function loadGallery(){
  }
 }
 
+/* STRUKTUR PENGURUS */
 async function loadOrganization(){
  const chart=document.getElementById("orgChart");
  try{
@@ -617,6 +963,7 @@ async function loadOrganization(){
  }
 }
 
+/* KEUANGAN */
 async function loadFinance(){
  const rows=document.getElementById("financeRows");
  const status=document.getElementById("financeStatus");
@@ -651,6 +998,7 @@ async function loadFinance(){
  }
 }
 
+/* SALIN REKENING */
 function copyAccount(){
  if(navigator.clipboard && navigator.clipboard.writeText){
   navigator.clipboard.writeText(ACCOUNT).then(()=>{
@@ -661,6 +1009,7 @@ function copyAccount(){
  }
 }
 
+/* FORM KONTAK WHATSAPP */
 function sendMessage(event){
  event.preventDefault();
  const name=document.getElementById("sender").value.trim();
@@ -672,13 +1021,23 @@ function sendMessage(event){
  window.open(url,"_blank","noopener");
 }
 
+/* JALANKAN SEMUA FITUR */
 document.getElementById("year").textContent=new Date().getFullYear();
 
+loadPrayerTimes();
 loadActivities();
 loadNews();
 loadGallery();
 loadOrganization();
 loadFinance();
+
+if(prayerTimer) clearInterval(prayerTimer);
+prayerTimer=setInterval(updatePrayerCountdown,1000);
+
+/* Perbarui data secara berkala */
+setInterval(()=>{
+ loadPrayerTimes();
+},30*60*1000);
 </script>
 
 </body>

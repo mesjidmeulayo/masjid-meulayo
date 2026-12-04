@@ -105,3 +105,29 @@ content:
       - name: published
         label: Tampilkan kepada Jamaah
         type: boolean
+
+  - name: kegiatan
+    label: Kegiatan Masjid
+    type: file
+    path: data/kegiatan.json
+    list: true
+    fields:
+      - name: title
+        label: Nama Kegiatan
+        type: string
+        required: true
+      - name: date
+        label: Tanggal Kegiatan
+        type: date
+      - name: time
+        label: Waktu Kegiatan
+        type: string
+      - name: location
+        label: Lokasi
+        type: string
+      - name: description
+        label: Keterangan Kegiatan
+        type: text
+      - name: published
+        label: Tampilkan kepada Jamaah
+        type: boolean

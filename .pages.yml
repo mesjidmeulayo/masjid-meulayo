@@ -5,32 +5,46 @@ media:
 
 content:
   - name: berita
-    label: Berita Masjid
+    label: Kisah Islami
     type: file
     path: data/berita.json
     list: true
     fields:
       - name: title
-        label: Judul Berita
+        label: Judul Kisah
         type: string
         required: true
+
       - name: date
-        label: Tanggal
+        label: Tanggal Terbit
         type: date
+
       - name: category
-        label: Kategori
+        label: Kategori Kisah
         type: string
+
       - name: image
-        label: Foto Berita
+        label: Foto atau Ilustrasi Kisah
         type: image
+
       - name: excerpt
-        label: Ringkasan
+        label: Ringkasan Kisah
         type: text
+
       - name: body
-        label: Isi Berita
+        label: Isi Kisah Lengkap
         type: rich-text
+
+      - name: hikmah
+        label: Hikmah dan Pelajaran
+        type: rich-text
+
+      - name: source
+        label: Sumber dan Referensi
+        type: text
+
       - name: published
-        label: Status Terbit
+        label: Terbitkan Kisah
         type: boolean
 
   - name: galeri
@@ -43,12 +57,15 @@ content:
         label: Judul Dokumentasi
         type: string
         required: true
+
       - name: date
         label: Tanggal Kegiatan
         type: date
+
       - name: image
         label: Foto Utama
         type: image
+
       - name: images
         label: Unggah Beberapa Foto Sekaligus
         type: image
@@ -56,9 +73,11 @@ content:
           multiple:
             max: 12
           unique: true
+
       - name: description
         label: Keterangan Dokumentasi
         type: text
+
       - name: published
         label: Tampilkan di Website
         type: boolean
@@ -73,47 +92,28 @@ content:
         label: Tanggal Transaksi
         type: date
         required: true
+
       - name: transaction_type
         label: Jenis Transaksi
         type: string
         required: true
+
       - name: description
         label: Keterangan Transaksi
         type: text
         required: true
+
       - name: amount
         label: Jumlah Rupiah
         type: number
         required: true
+
       - name: published
         label: Tampilkan kepada Jamaah
         type: boolean
 
-  - name: pengurus
-    label: Struktur Pengurus Masjid
-    type: file
-    path: data/pengurus.json
-    list: true
-    fields:
-      - name: position
-        label: Jabatan
-        type: string
-        required: true
-      - name: name
-        label: Nama Pengurus
-        type: string
-      - name: period
-        label: Masa Jabatan
-        type: string
-      - name: order
-        label: Urutan
-        type: number
-      - name: published
-        label: Tampilkan di Website
-        type: boolean
-
   - name: kegiatan
-    label: Kegiatan Masjid
+    label: Agenda dan Kegiatan Masjid
     type: file
     path: data/kegiatan.json
     list: true
@@ -122,21 +122,27 @@ content:
         label: Nama Kegiatan
         type: string
         required: true
+
       - name: date
         label: Tanggal
         type: date
+
       - name: time
         label: Waktu
         type: string
+
       - name: location
         label: Tempat
         type: string
+
       - name: description
         label: Keterangan Kegiatan
         type: text
+
       - name: image
         label: Foto Kegiatan
         type: image
+
       - name: published
         label: Tampilkan di Website
         type: boolean

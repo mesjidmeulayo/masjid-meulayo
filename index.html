@@ -6,186 +6,221 @@
 <meta name="theme-color" content="#073b2b">
 <meta name="description" content="Website resmi Masjid Jamik Al-Munawwarah Meulayo, Aceh Besar.">
 <title>Masjid Jamik Al-Munawwarah Meulayo</title>
-
 <style>
 :root{
  --green:#073b2b;--green2:#0d6045;--gold:#d6b56d;
  --cream:#f7f5ed;--text:#26352d;--muted:#68746c;
+ --line:#e5eae4;--shadow:0 12px 32px rgba(7,59,43,.09);
+ --radius:14px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.7}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.7;background:#fff;-webkit-font-smoothing:antialiased}
 a{text-decoration:none;color:inherit}
-header{background:var(--green);color:white;position:sticky;top:0;z-index:100;box-shadow:0 3px 15px #0002}
-.nav{max-width:1150px;margin:auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:25px}
-.brand strong{display:block;font-size:14px}
+button,input,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{background:var(--green);color:white;position:sticky;top:0;z-index:100;box-shadow:0 4px 18px #0002}
+.nav{max-width:1150px;margin:auto;padding:11px 20px;display:flex;justify-content:space-between;align-items:center;min-height:70px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:46px;height:46px;flex:0 0 46px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:25px}
+.brand strong{display:block;font-size:14px;letter-spacing:.4px}
 .brand small{color:#e5d8b7;font-size:11px}
-nav{display:flex;gap:16px;align-items:center}
-nav a{font-size:12px;font-weight:bold}
+nav{display:flex;gap:15px;align-items:center}
+nav a{font-size:11px;font-weight:bold;letter-spacing:.25px;white-space:nowrap;transition:color .2s}
 nav a:hover{color:var(--gold)}
-.menu-btn{display:none;background:none;color:white;border:1px solid #ffffff66;padding:7px 12px;border-radius:5px;font-size:20px}
-
-/* FOTO ASLI MASJID SEBAGAI LATAR BERANDA */
-.hero{
- min-height:520px;
- display:flex;
- align-items:center;
- color:white;
- background:
- linear-gradient(90deg,#04291fee,#063d2bc9,#063d2b55),
- url('masjid-depan-senja.webp') center/cover no-repeat;
-}
-.hero-content{max-width:1150px;margin:auto;padding:85px 25px;width:100%}
+.menu-btn{display:none;background:none;color:white;border:1px solid #ffffff66;padding:7px 12px;border-radius:8px;font-size:20px;min-width:44px;min-height:44px;cursor:pointer}
+.hero{min-height:540px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(4,41,31,.94),rgba(6,61,43,.76),rgba(6,61,43,.28)),url('masjid-depan-senja.webp') center/cover no-repeat}
+.hero-content{max-width:1150px;margin:auto;padding:90px 25px;width:100%}
 .eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:bold}
 .hero h1{font-family:Georgia,serif;font-size:clamp(36px,6vw,65px);line-height:1.15;margin:18px 0;max-width:750px}
-.hero p{max-width:620px;color:#eee}
-.btn{display:inline-block;padding:12px 22px;border-radius:5px;font-weight:bold;margin:18px 8px 0 0;background:var(--gold);color:#183526;border:0;cursor:pointer}
+.hero p{max-width:620px;color:#f0f3ef;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 22px;border-radius:7px;font-weight:bold;margin:18px 8px 0 0;background:var(--gold);color:#183526;border:1px solid var(--gold);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#e2c783}
 .btn-outline{border:1px solid white;color:white;background:transparent}
-section{padding:70px 20px}
+.btn-outline:hover{background:#ffffff18}
+section{padding:76px 20px}
 .container{max-width:1100px;margin:auto}
-.section-head{text-align:center;margin-bottom:35px}
+.section-head{text-align:center;margin-bottom:36px}
 .section-head small{color:#a27c32;font-weight:bold;letter-spacing:2px}
-.section-head h2{color:var(--green);font-family:Georgia,serif;font-size:32px;margin:8px 0}
+.section-head h2{color:var(--green);font-family:Georgia,serif;font-size:34px;line-height:1.25;margin:8px 0}
 .section-head p{color:var(--muted)}
 .light{background:var(--cream)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}
-.about-img{width:100%;height:340px;object-fit:cover;border-radius:10px}
-.about-text h3{font-family:Georgia,serif;color:var(--green);font-size:27px;margin:10px 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
+.about-img{width:100%;height:360px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+.about-text h3{font-family:Georgia,serif;color:var(--green);font-size:29px;line-height:1.3;margin:10px 0}
 .about-text p{margin-bottom:13px;color:#56645c}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:white;border-radius:9px;overflow:hidden;box-shadow:0 5px 20px #0000000c}
-.card img{width:100%;height:185px;object-fit:cover;display:block}
-.card-body{padding:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:white;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid #edf0eb;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 35px #073b2b18}
+.card img{width:100%;height:195px;object-fit:cover;display:block;background:#e9eee8}
+.card-body{padding:20px}
 .card-body small{color:#a27c32;font-weight:bold}
-.card-body h3{color:var(--green);margin:7px 0}
-.card-body p{font-size:14px;color:var(--muted);white-space:pre-line}
-.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.info{padding:24px;text-align:center;background:white;border-radius:8px;border-bottom:3px solid var(--gold)}
-.info .symbol{font-size:30px}
+.card-body h3{color:var(--green);margin:7px 0;font-size:19px;line-height:1.35}
+.card-body p{font-size:14px;color:var(--muted);white-space:pre-line;margin-top:7px}
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.info{padding:27px 22px;text-align:center;background:white;border-radius:var(--radius);border:1px solid #edf0eb;border-bottom:3px solid var(--gold);box-shadow:var(--shadow)}
+.info .symbol{font-size:32px}
 .info h3{color:var(--green);margin:8px 0}
 .info p{font-size:14px;color:var(--muted)}
-.search{display:block;width:100%;max-width:450px;margin:0 auto 25px;padding:13px;border:1px solid #ddd;border-radius:6px;font-size:15px}
-.news-empty{grid-column:1/-1;text-align:center;padding:25px;background:#fff;border-radius:9px;color:var(--muted)}
+.search{display:block;width:100%;max-width:480px;margin:0 auto 25px;padding:14px 16px;border:1px solid #dce3dc;border-radius:9px;font-size:15px;background:white}
+.search:focus{border-color:var(--green2);outline:2px solid #0d604522}
+.news-empty{grid-column:1/-1;text-align:center;padding:28px;background:#fff;border-radius:var(--radius);color:var(--muted);border:1px solid var(--line)}
 .news-date{display:block;margin-top:6px;color:#8a928c!important;font-weight:normal!important}
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.gallery-card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 5px 20px #0000000c;border:1px solid #e9ece7}
-.gallery-card-body{padding:17px}
-.gallery-card h3{color:var(--green);font-family:Georgia,serif;font-size:20px;margin-bottom:5px}
+.gallery-card{background:white;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid #e9ece7}
+.gallery-card-body{padding:19px}
+.gallery-card h3{color:var(--green);font-family:Georgia,serif;font-size:21px;margin-bottom:5px}
 .gallery-date{color:#98732f;font-size:12px;font-weight:bold;margin-bottom:10px}
 .gallery-description{color:var(--muted);font-size:14px;white-space:pre-line;line-height:1.7}
-.gallery-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.gallery-photo{width:100%;height:190px;object-fit:cover;display:block;cursor:zoom-in;background:#eee;transition:opacity .2s}
+.gallery-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;background:#eef0eb}
+.gallery-photo{width:100%;height:195px;object-fit:cover;display:block;cursor:zoom-in;background:#eee;transition:opacity .2s}
 .gallery-photo:hover{opacity:.85}
-.gallery-photos img:first-child:nth-last-child(1){grid-column:1/-1;height:260px}
+.gallery-photos img:first-child:nth-last-child(1){grid-column:1/-1;height:285px}
 .gallery-photos img:first-child:nth-last-child(n+3){height:170px}
 .gallery-empty{grid-column:1/-1;text-align:center;padding:25px;background:white;border-radius:9px;color:var(--muted)}
 .lightbox{display:none;position:fixed;z-index:1000;inset:0;background:#000e;padding:25px;align-items:center;justify-content:center}
 .lightbox.open{display:flex}
 .lightbox img{max-width:95%;max-height:85vh;object-fit:contain;border-radius:7px}
-.lightbox-close{position:absolute;top:15px;right:20px;border:0;background:transparent;color:white;font-size:38px;cursor:pointer;line-height:1}
+.lightbox-close{position:absolute;top:15px;right:20px;border:0;background:transparent;color:white;font-size:38px;cursor:pointer;line-height:1;min-width:44px;min-height:44px}
 .lightbox-caption{position:absolute;bottom:12px;left:15px;right:15px;color:white;text-align:center;font-size:14px}
 .prayer-section{background:var(--cream)}
-.prayer-box{max-width:850px;margin:auto;background:white;padding:24px;border-radius:12px;box-shadow:0 5px 20px #0000000c}
+.prayer-box{max-width:850px;margin:auto;background:white;padding:28px;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid #edf0eb}
 .prayer-location{text-align:center;color:var(--muted);font-size:13px;margin-bottom:18px}
-.prayer-date{text-align:center;color:var(--green);font-weight:bold;font-size:17px}
-.prayer-hijri{text-align:center;color:#98732f;font-size:13px;margin-bottom:20px}
-.prayer-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.prayer-item{background:#f6f7f3;border:1px solid #e7eadf;border-radius:9px;text-align:center;padding:17px 7px;transition:.2s}
+.prayer-date{text-align:center;color:var(--green);font-weight:bold;font-size:18px}
+.prayer-hijri{text-align:center;color:#98732f;font-size:13px;margin-bottom:22px}
+.prayer-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.prayer-item{background:#f6f7f3;border:1px solid #e7eadf;border-radius:10px;text-align:center;padding:18px 7px;transition:.2s}
 .prayer-item span{display:block;color:var(--muted);font-size:13px;font-weight:bold}
-.prayer-item strong{display:block;color:var(--green);font-size:23px;margin-top:5px}
+.prayer-item strong{display:block;color:var(--green);font-size:24px;margin-top:5px;font-variant-numeric:tabular-nums}
 .prayer-item.next{background:var(--green);border-color:var(--gold);box-shadow:0 3px 12px #073b2b22}
 .prayer-item.next span,.prayer-item.next strong{color:white}
 .prayer-item.next::after{content:"SALAT BERIKUTNYA";display:block;color:var(--gold);font-size:9px;font-weight:bold;margin-top:5px}
-.next-prayer{margin-top:22px;padding:18px;background:#f6f2e6;border-left:4px solid var(--gold);border-radius:7px;text-align:center}
+.next-prayer{margin-top:22px;padding:20px;background:#f6f2e6;border-left:4px solid var(--gold);border-radius:9px;text-align:center}
 .next-prayer small{color:var(--muted);display:block}
 .next-prayer strong{display:block;color:var(--green);font-size:20px;margin:4px 0}
-.countdown{font-size:28px!important;letter-spacing:2px;font-weight:bold;color:#98732f!important}
+.countdown{font-size:30px!important;letter-spacing:2px;font-weight:bold;color:#98732f!important;font-variant-numeric:tabular-nums}
 .prayer-status{text-align:center;color:var(--muted);font-size:13px;margin-top:15px;min-height:22px}
-.prayer-refresh{display:block;margin:16px auto 0;padding:10px 18px;background:var(--green);color:white;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
+.prayer-refresh{display:block;margin:16px auto 0;padding:11px 19px;min-height:44px;background:var(--green);color:white;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
 .prayer-refresh:disabled{opacity:.6;cursor:wait}
 .prayer-note{text-align:center;color:var(--muted);font-size:12px;margin-top:15px}
 .prayer-note a{color:var(--green2);font-weight:bold;text-decoration:underline}
-
-/* DONASI */
 .donation{background:linear-gradient(120deg,#063b2b,#0d6045);color:white;text-align:center}
-.donation h2{font-family:Georgia,serif;font-size:34px;color:var(--gold);margin:10px 0}
+.donation h2{font-family:Georgia,serif;font-size:36px;line-height:1.25;color:var(--gold);margin:10px 0 14px}
 .donation>div>p{max-width:720px;margin:auto;color:#e5eee8}
-.donation-box{max-width:850px;margin:28px auto 0;padding:25px;background:#ffffff12;border:1px solid #ffffff35;border-radius:10px}
+.donation-box{max-width:900px;margin:30px auto 0;padding:28px;background:#ffffff12;border:1px solid #ffffff35;border-radius:var(--radius)}
 .donation-box h3{color:var(--gold);margin-bottom:8px}
-.donation-options{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px;text-align:left}
-.donation-card{background:#ffffff12;border:1px solid #ffffff45;border-radius:9px;padding:19px}
+.donation-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;text-align:left}
+.donation-card{background:#ffffff12;border:1px solid #ffffff45;border-radius:11px;padding:20px;min-width:0}
 .donation-card h3{font-size:19px;color:var(--gold)}
 .donation-card p{font-size:13px;color:#edf3ee;margin:7px 0}
 .bank-detail{margin:15px 0 10px;padding:15px;background:#ffffff14;border:1px solid #ffffff40;border-radius:8px}
 .bank-detail p{margin:5px 0;color:white}
-.bank-number{font-size:21px!important;font-weight:bold;letter-spacing:1px;color:var(--gold)!important;overflow-wrap:anywhere}
-.copy-btn{border:1px solid var(--gold);color:var(--gold);background:transparent;border-radius:5px;padding:9px 13px;margin-top:10px;cursor:pointer;font-weight:bold}
+.bank-number{font-size:20px!important;font-weight:bold;letter-spacing:.6px;color:var(--gold)!important;overflow-wrap:anywhere}
+.copy-btn{border:1px solid var(--gold);color:var(--gold);background:transparent;border-radius:6px;padding:10px 13px;margin-top:10px;min-height:42px;cursor:pointer;font-weight:bold}
 .copy-btn:hover{background:#ffffff18}
-.donation-confirm{display:block;text-align:center;margin-top:12px;padding:10px;background:var(--gold);color:#183526;border-radius:5px;font-weight:bold;font-size:13px}
+.donation-confirm{display:block;text-align:center;margin-top:12px;padding:11px 9px;background:var(--gold);color:#183526;border-radius:6px;font-weight:bold;font-size:13px;min-height:44px}
 .donation-note{font-size:13px;color:#e5eee8;margin-top:20px}
-.org-wrap{overflow-x:auto;padding:15px 5px}
+.org-wrap{overflow-x:auto;padding:15px 5px 18px;-webkit-overflow-scrolling:touch}
 .org-chart{min-width:650px;text-align:center}
 .org-level{display:flex;justify-content:center;gap:14px;position:relative;margin:0 auto}
 .org-level+.org-level{margin-top:35px}
-.org-card{background:white;border:1px solid #d9e2db;border-top:4px solid var(--green2);border-radius:8px;padding:13px 18px;min-width:165px;box-shadow:0 3px 12px #0000000b}
+.org-card{background:white;border:1px solid #d9e2db;border-top:4px solid var(--green2);border-radius:9px;padding:14px 18px;min-width:165px;box-shadow:0 3px 12px #0000000b}
 .org-card.top{background:var(--green);color:white;border-color:var(--gold)}
 .org-card strong{display:block;font-size:14px}
 .org-card span{display:block;font-size:13px;color:var(--muted);margin-top:4px}
 .org-card.top span{color:#e7dfc9}
 .org-connector{width:2px;height:25px;background:#b8c8bd;margin:auto}
 .org-note{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
-.table-wrap{overflow-x:auto;background:white;border-radius:8px}
+.table-wrap{overflow-x:auto;background:white;border-radius:10px;border:1px solid var(--line);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;min-width:560px}
-th,td{padding:12px 14px;border-bottom:1px solid #e8ece8;text-align:left;font-size:14px}
-th{background:var(--green);color:white}
-.status{display:inline-block;padding:5px 10px;border-radius:20px;background:#f3ead4;color:#76591d;font-size:12px;font-weight:bold}
-.finance-summary{padding:20px;background:white;border-radius:8px;border-left:4px solid var(--gold);margin-bottom:20px}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}
-.contact-grid h3{color:var(--green);margin-bottom:10px}
+th,td{padding:14px 15px;border-bottom:1px solid #e8ece8;text-align:left;font-size:14px}
+th{background:var(--green);color:white;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#fafbf8}
+.status{display:inline-block;padding:5px 11px;border-radius:20px;background:#f3ead4;color:#76591d;font-size:12px;font-weight:bold}
+.finance-summary{padding:21px;background:white;border-radius:10px;border:1px solid var(--line);border-left:4px solid var(--gold);margin-bottom:20px;box-shadow:0 5px 18px #00000008}
+.finance-summary p{color:var(--muted);margin-top:6px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px}
+.contact-grid h3{color:var(--green);margin-bottom:10px;font-family:Georgia,serif;font-size:23px}
 .contact-grid p{margin-bottom:12px;color:#59665e}
-.contact-grid a{color:var(--green2);font-weight:bold}
-.contact-form input,.contact-form textarea{width:100%;padding:13px;margin-bottom:12px;border:1px solid #ddd;border-radius:5px;font:inherit}
-.contact-form textarea{height:110px}
-.contact-form button{font-size:15px}
-footer{background:#04271d;color:#dce8df;padding:35px 20px;text-align:center}
+.contact-grid a{color:var(--green2);font-weight:bold;overflow-wrap:anywhere}
+.contact-form{background:#fff;padding:22px;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.contact-form input,.contact-form textarea{width:100%;padding:13px 14px;margin-bottom:13px;border:1px solid #dce3dc;border-radius:7px;font:inherit;background:#fff}
+.contact-form input{min-height:48px}
+.contact-form textarea{height:120px;resize:vertical}
+.contact-form button{font-size:15px;margin-top:0}
+footer{background:#04271d;color:#dce8df;padding:38px 20px;text-align:center}
 footer strong{color:var(--gold)}
 footer small{display:block;margin-top:10px;color:#aebdb3}
-.wa{position:fixed;right:18px;bottom:18px;background:#20b866;color:white;padding:12px 17px;border-radius:40px;box-shadow:0 4px 15px #0003;z-index:99;font-weight:bold}
-.share-btn{position:fixed;left:18px;bottom:18px;background:var(--green);color:white;padding:12px 17px;border:1px solid var(--gold);border-radius:40px;box-shadow:0 4px 15px #0003;z-index:99;font-weight:bold;cursor:pointer;font-size:14px;font-family:Arial,Helvetica,sans-serif}
+.wa{position:fixed;right:18px;bottom:18px;background:#20b866;color:white;padding:12px 17px;min-height:46px;display:flex;align-items:center;border-radius:40px;box-shadow:0 4px 15px #0003;z-index:99;font-weight:bold}
+.share-btn{position:fixed;left:18px;bottom:18px;background:var(--green);color:white;padding:12px 17px;min-height:46px;border:1px solid var(--gold);border-radius:40px;box-shadow:0 4px 15px #0003;z-index:99;font-weight:bold;cursor:pointer;font-size:14px;font-family:Arial,Helvetica,sans-serif}
 .share-btn:hover{background:var(--green2)}
 .share-btn:active{transform:scale(.97)}
-
+@media(max-width:1000px){
+ nav{gap:10px}
+ nav a{font-size:10px}
+ .nav{padding-left:16px;padding-right:16px}
+}
 @media(max-width:760px){
+ html{scroll-padding-top:76px}
+ .nav{min-height:66px;padding:9px 16px}
  .menu-btn{display:block}
- nav{display:none;position:absolute;top:70px;left:0;width:100%;background:var(--green);padding:18px 22px;flex-direction:column;align-items:flex-start;gap:17px}
+ nav{display:none;position:absolute;top:66px;left:0;width:100%;max-height:calc(100vh - 66px);overflow-y:auto;background:var(--green);padding:15px 20px 22px;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 12px 18px #0003}
  nav.open{display:flex}
- .hero{min-height:480px}
- .hero-content{padding:65px 22px}
- .about-grid,.contact-grid{grid-template-columns:1fr}
+ nav a{font-size:13px;padding:11px 5px;border-bottom:1px solid #ffffff1a}
+ nav a:last-child{border-bottom:0}
+ .hero{min-height:490px;background-position:58% center}
+ .hero-content{padding:66px 22px}
+ .hero h1{font-size:clamp(35px,10vw,49px)}
+ .hero p{font-size:15px}
+ .about-grid,.contact-grid{grid-template-columns:1fr;gap:25px}
+ .about-img{height:270px}
+ .about-text h3{font-size:26px}
  .cards,.info-grid{grid-template-columns:1fr}
- .gallery{grid-template-columns:1fr}
+ .cards{gap:17px}
+ .card img{height:205px}
+ .gallery{grid-template-columns:1fr;gap:17px}
  .gallery-photo{height:170px}
- .gallery-photos img:first-child:nth-last-child(1){height:230px}
+ .gallery-photos img:first-child:nth-last-child(1){height:235px}
  .gallery-photos img:first-child:nth-last-child(n+3){height:145px}
- section{padding:52px 18px}
- .section-head h2{font-size:28px}
- .prayer-box{padding:14px}
- .prayer-grid{grid-template-columns:repeat(2,1fr)}
+ section{padding:55px 17px}
+ .section-head{margin-bottom:27px}
+ .section-head h2{font-size:29px}
+ .prayer-box{padding:16px}
+ .prayer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .prayer-item:last-child{grid-column:1/-1}
+ .prayer-item{padding:15px 6px}
  .prayer-item strong{font-size:22px}
- .countdown{font-size:24px!important}
+ .countdown{font-size:25px!important}
+ .next-prayer{padding:16px}
  .lightbox{padding:12px}
- .lightbox img{max-width:100%;max-height:80vh}
- .share-btn{left:12px;bottom:14px;padding:11px 14px}
- .wa{right:12px;bottom:14px;padding:11px 14px}
- .donation-options{grid-template-columns:1fr}
+ .lightbox img{max-width:100%;max-height:78vh}
+ .donation h2{font-size:30px}
+ .donation-options{grid-template-columns:1fr;gap:13px}
  .donation-box{padding:17px}
+ .donation-card{padding:17px}
+ .bank-number{font-size:19px!important}
+ .contact-form{padding:17px}
+ .share-btn{left:10px;bottom:calc(12px + env(safe-area-inset-bottom));padding:10px 14px;min-height:44px}
+ .wa{right:10px;bottom:calc(12px + env(safe-area-inset-bottom));padding:10px 14px;min-height:44px}
+ footer{padding-bottom:85px}
+}
+@media(max-width:380px){
+ .brand strong{font-size:12px}
+ .brand small{font-size:10px}
+ .logo{width:42px;height:42px;flex-basis:42px}
+ .hero h1{font-size:34px}
+ .btn{padding:11px 15px;font-size:13px}
+ .prayer-item span{font-size:12px}
+ .prayer-item strong{font-size:20px}
+ .share-btn,.wa{font-size:12px;padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 </style>
 </head>
-
 <body>
 <header>
  <div class="nav">
@@ -193,8 +228,8 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
    <div class="logo">۞</div>
    <div><strong>MASJID MEULAYO</strong><small>Al-Munawwarah</small></div>
   </a>
-  <button class="menu-btn" onclick="toggleMenu()" aria-label="Buka menu">☰</button>
-  <nav id="navMenu">
+  <button class="menu-btn" id="menuButton" onclick="toggleMenu()" aria-label="Buka menu" aria-expanded="false" aria-controls="navMenu">☰</button>
+  <nav id="navMenu" aria-label="Navigasi utama">
    <a href="#home" onclick="closeMenu()">BERANDA</a>
    <a href="#profil" onclick="closeMenu()">PROFIL</a>
    <a href="#jadwal" onclick="closeMenu()">JADWAL SALAT</a>
@@ -208,7 +243,6 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
   </nav>
  </div>
 </header>
-
 <main>
 <section class="hero" id="home">
  <div class="hero-content">
@@ -219,37 +253,26 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
   <a class="btn btn-outline" href="#donasi">Dukung Masjid</a>
  </div>
 </section>
-
 <section class="prayer-section" id="jadwal">
  <div class="container">
-  <div class="section-head">
-   <small>WAKTU IBADAH</small><h2>Jadwal Salat</h2>
-   <p>Jadwal salat untuk wilayah Blang Bintang, Aceh Besar.</p>
-  </div>
+  <div class="section-head"><small>WAKTU IBADAH</small><h2>Jadwal Salat</h2><p>Jadwal salat untuk wilayah Blang Bintang, Aceh Besar.</p></div>
   <div class="prayer-box">
    <div class="prayer-location"><strong>📍 Blang Bintang, Aceh Besar, Aceh</strong></div>
    <div class="prayer-date" id="prayerGregorian">Memuat tanggal...</div>
    <div class="prayer-hijri" id="prayerHijri">Memuat tanggal Hijriah...</div>
    <div class="prayer-grid" id="prayerGrid"><div class="news-empty">Mengambil jadwal salat...</div></div>
-   <div class="next-prayer">
-    <small>WAKTU SALAT BERIKUTNYA</small>
-    <strong id="nextPrayerName">Sedang memuat...</strong>
-    <strong class="countdown" id="prayerCountdown">--:--:--</strong>
-    <small id="nextPrayerTime">Menunggu data jadwal</small>
-   </div>
+   <div class="next-prayer"><small>WAKTU SALAT BERIKUTNYA</small><strong id="nextPrayerName">Sedang memuat...</strong><strong class="countdown" id="prayerCountdown">--:--:--</strong><small id="nextPrayerTime">Menunggu data jadwal</small></div>
    <p class="prayer-status" id="prayerStatus" aria-live="polite">Menghubungkan ke sumber data jadwal salat...</p>
    <button class="prayer-refresh" id="refreshPrayer" type="button" onclick="loadPrayerTimes(true)">↻ Perbarui Jadwal Salat</button>
    <p class="prayer-note">Sumber perhitungan: AlAdhan API, metode Kementerian Agama RI (metode 20). Waktu perlu dicocokkan dengan jadwal resmi Kemenag setempat.<br><a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener">Dokumentasi sumber data</a></p>
   </div>
  </div>
 </section>
-
 <section id="profil">
  <div class="container about-grid">
-  <img class="about-img" src="masjid-samping.webp" alt="Foto Masjid Jamik Al-Munawwarah Meulayo">
+  <img class="about-img" src="masjid-samping.webp" alt="Foto Masjid Jamik Al-Munawwarah Meulayo" loading="lazy">
   <div class="about-text">
-   <div class="eyebrow">TENTANG KAMI</div>
-   <h3>Masjid Jamik Al-Munawwarah Meulayo</h3>
+   <div class="eyebrow">TENTANG KAMI</div><h3>Masjid Jamik Al-Munawwarah Meulayo</h3>
    <p>Masjid Jamik Al-Munawwarah merupakan pusat ibadah dan kegiatan keagamaan masyarakat Kemukiman Meulayo, Kecamatan Blang Bintang, Kabupaten Aceh Besar.</p>
    <p>Masjid menjadi tempat memperkuat ukhuwah Islamiyah, membina generasi muda, melaksanakan pendidikan agama dan membangun kepedulian sosial.</p>
    <p>Website ini menjadi sarana informasi, komunikasi dan transparansi kegiatan masjid.</p>
@@ -257,7 +280,6 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
   </div>
  </div>
 </section>
-
 <section class="light">
  <div class="container">
   <div class="section-head"><small>ARAH DAN TUJUAN</small><h2>Visi dan Misi</h2><p>Melangkah bersama untuk memakmurkan rumah Allah.</p></div>
@@ -268,14 +290,12 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
   </div>
  </div>
 </section>
-
 <section id="kegiatan">
  <div class="container">
   <div class="section-head"><small>AGENDA DAN PROGRAM MASJID</small><h2>Agenda & Kegiatan Masjid</h2><p>Informasi jadwal kegiatan, pengajian dan program Masjid Meulayo.</p></div>
   <div class="cards" id="activityList"><p class="news-empty">Memuat agenda kegiatan masjid...</p></div>
  </div>
 </section>
-
 <section class="light" id="berita">
  <div class="container">
   <div class="section-head"><small>INFORMASI TERKINI</small><h2>Berita dan Pengumuman</h2><p>Informasi kegiatan dan perkembangan Masjid Meulayo.</p></div>
@@ -283,14 +303,12 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
   <div class="cards" id="newsList"><p class="news-empty">Memuat berita masjid...</p></div>
  </div>
 </section>
-
 <section id="galeri">
  <div class="container">
   <div class="section-head"><small>DOKUMENTASI</small><h2>Galeri Masjid</h2><p>Dokumentasi kegiatan dan lingkungan masjid.</p></div>
   <div class="gallery" id="galleryList"><p class="gallery-empty">Memuat galeri...</p></div>
  </div>
 </section>
-
 <section class="light" id="pengurus">
  <div class="container">
   <div class="section-head"><small>KELEMBAGAAN MASJID</small><h2>Struktur Pengurus</h2><p>Struktur organisasi pengelolaan Masjid Jamik Al-Munawwarah Meulayo.</p></div>
@@ -298,92 +316,55 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
   <p class="org-note">Nama dan masa jabatan ditampilkan berdasarkan data yang diterbitkan oleh pengurus melalui CMS.</p>
  </div>
 </section>
-
 <section class="light" id="keuangan">
  <div class="container">
   <div class="section-head"><small>AMANAH DAN TRANSPARANSI</small><h2>Laporan Keuangan Masjid</h2><p>Informasi pemasukan dan pengeluaran dana masjid.</p></div>
-  <div class="finance-summary">
-   <strong>Status laporan:</strong> <span class="status" id="financeStatus">Menunggu Rekap Bendahara</span>
-   <p id="financeNote">Saldo dan transaksi akan ditampilkan setelah data diverifikasi dan diterbitkan oleh bendahara.</p>
-  </div>
-  <div class="table-wrap">
-   <table>
-    <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th>Jumlah</th></tr></thead>
-    <tbody id="financeRows"><tr><td colspan="4">Belum ada transaksi yang diterbitkan.</td></tr></tbody>
-   </table>
+  <div class="finance-summary"><strong>Status laporan:</strong> <span class="status" id="financeStatus">Menunggu Rekap Bendahara</span><p id="financeNote">Saldo dan transaksi akan ditampilkan setelah data diverifikasi dan diterbitkan oleh bendahara.</p></div>
+  <div class="table-wrap" role="region" aria-label="Tabel laporan keuangan" tabindex="0">
+   <table><thead><tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th>Jumlah</th></tr></thead><tbody id="financeRows"><tr><td colspan="4">Belum ada transaksi yang diterbitkan.</td></tr></tbody></table>
   </div>
  </div>
 </section>
-
-<!-- BAGIAN INFAK DAN WAKAF -->
 <section class="donation" id="donasi">
  <div class="container">
-  <div class="eyebrow">INFAK, WAKAF DAN PEMBANGUNAN</div>
-  <h2>Mari Bersama Memakmurkan Masjid</h2>
+  <div class="eyebrow">INFAK, WAKAF DAN PEMBANGUNAN</div><h2>Mari Bersama Memakmurkan Masjid</h2>
   <p>Salurkan infak, wakaf dan dukungan pembangunan untuk Masjid Jamik Al-Munawwarah Meulayo. Semoga menjadi amal jariyah dan membawa keberkahan.</p>
-
   <div class="donation-box">
-   <h3>Pilih Tujuan Donasi</h3>
-   <p>Silakan pilih rekening sesuai tujuan penyaluran dana.</p>
-
+   <h3>Pilih Tujuan Donasi</h3><p>Silakan pilih rekening sesuai tujuan penyaluran dana.</p>
    <div class="donation-options">
-
     <article class="donation-card">
-     <h3>🤲 Infak Umum</h3>
-     <p>Untuk mendukung kebutuhan dan kemaslahatan Masjid Jamik Al-Munawwarah Meulayo.</p>
-     <div class="bank-detail">
-      <p>Bank Syariah Indonesia (BSI)</p>
-      <p class="bank-number">7385702129</p>
-      <p>Atas Nama: <strong>BKM Mesjid Jami Meulayo</strong></p>
-      <button class="copy-btn" type="button" onclick="copyDonationAccount('7385702129','Infak Umum')">Salin Nomor Rekening</button>
-     </div>
+     <h3>🤲 Infak Umum</h3><p>Untuk mendukung kebutuhan dan kemaslahatan Masjid Jamik Al-Munawwarah Meulayo.</p>
+     <div class="bank-detail"><p>Bank Syariah Indonesia (BSI)</p><p class="bank-number">7385702129</p><p>Atas Nama: <strong>BKM Mesjid Jami Meulayo</strong></p><button class="copy-btn" type="button" onclick="copyDonationAccount('7385702129','Infak Umum')">Salin Nomor Rekening</button></div>
      <a class="donation-confirm" href="#" onclick="confirmDonation(event,'Infak Umum')">Konfirmasi Infak via WhatsApp</a>
     </article>
-
     <article class="donation-card">
-     <h3>🌱 Wakaf</h3>
-     <p>Penyaluran wakaf untuk kepentingan dan kemaslahatan masjid sesuai ketentuan pengelolaan BKM.</p>
-     <div class="bank-detail">
-      <p>Bank Syariah Indonesia (BSI)</p>
-      <p class="bank-number">7385702129</p>
-      <p>Atas Nama: <strong>BKM Mesjid Jami Meulayo</strong></p>
-      <button class="copy-btn" type="button" onclick="copyDonationAccount('7385702129','Wakaf')">Salin Nomor Rekening</button>
-     </div>
+     <h3>🌱 Wakaf</h3><p>Penyaluran wakaf untuk kepentingan dan kemaslahatan masjid sesuai ketentuan pengelolaan BKM.</p>
+     <div class="bank-detail"><p>Bank Syariah Indonesia (BSI)</p><p class="bank-number">7385702129</p><p>Atas Nama: <strong>BKM Mesjid Jami Meulayo</strong></p><button class="copy-btn" type="button" onclick="copyDonationAccount('7385702129','Wakaf')">Salin Nomor Rekening</button></div>
      <a class="donation-confirm" href="#" onclick="confirmDonation(event,'Wakaf')">Konfirmasi Wakaf via WhatsApp</a>
     </article>
-
     <article class="donation-card">
-     <h3>🕌 Infak Pembangunan</h3>
-     <p>Untuk mendukung pembangunan dan renovasi Masjid Jamik Al-Munawwarah Meulayo.</p>
-     <div class="bank-detail">
-      <p>Bank Aceh Syariah</p>
-      <p class="bank-number">61301080000393</p>
-      <p>Atas Nama: <strong>Pembangunan Mesjid Almunawwarah Meulayo</strong></p>
-      <button class="copy-btn" type="button" onclick="copyDonationAccount('61301080000393','Infak Pembangunan')">Salin Nomor Rekening</button>
-     </div>
+     <h3>🕌 Infak Pembangunan</h3><p>Untuk mendukung pembangunan dan renovasi Masjid Jamik Al-Munawwarah Meulayo.</p>
+     <div class="bank-detail"><p>Bank Aceh Syariah</p><p class="bank-number">61301080000393</p><p>Atas Nama: <strong>Pembangunan Mesjid Almunawwarah Meulayo</strong></p><button class="copy-btn" type="button" onclick="copyDonationAccount('61301080000393','Infak Pembangunan')">Salin Nomor Rekening</button></div>
      <a class="donation-confirm" href="#" onclick="confirmDonation(event,'Infak Pembangunan')">Konfirmasi Pembangunan via WhatsApp</a>
     </article>
-
    </div>
    <p class="donation-note">Setelah melakukan transfer, jamaah dapat menghubungi pengurus melalui WhatsApp untuk menyampaikan konfirmasi. Simpan bukti transfer sebagai arsip pribadi.</p>
   </div>
  </div>
 </section>
-
 <section id="kontak">
  <div class="container">
   <div class="section-head"><small>HUBUNGI KAMI</small><h2>Kontak Masjid</h2><p>Silakan hubungi pengurus untuk informasi dan komunikasi.</p></div>
   <div class="contact-grid">
-   <div>
-    <h3>Masjid Jamik Al-Munawwarah</h3>
+   <div><h3>Masjid Jamik Al-Munawwarah</h3>
     <p>📍 Kemukiman Meulayo, Kecamatan Blang Bintang, Kabupaten Aceh Besar, Aceh, Indonesia.</p>
     <p>🕌 Pengurus: Badan Kemakmuran Masjid (BKM)</p>
     <p>📞 WhatsApp: <a href="https://wa.me/6285206648762" target="_blank" rel="noopener">0852 0664 8762</a></p>
     <p>✉️ Email: <a href="mailto:mesjidmeulayo@gmail.com">mesjidmeulayo@gmail.com</a></p>
    </div>
    <form class="contact-form" onsubmit="sendMessage(event)">
-    <input id="sender" required placeholder="Nama Anda">
-    <input id="phone" required placeholder="Nomor HP">
+    <input id="sender" required placeholder="Nama Anda" autocomplete="name">
+    <input id="phone" required placeholder="Nomor HP" inputmode="tel" autocomplete="tel">
     <textarea id="message" required placeholder="Tuliskan pesan Anda"></textarea>
     <button class="btn" type="submit">Kirim Pesan WhatsApp</button>
    </form>
@@ -391,30 +372,28 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  </div>
 </section>
 </main>
-
 <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Foto galeri">
  <button class="lightbox-close" type="button" onclick="closeGalleryLightbox()" aria-label="Tutup foto">×</button>
- <img id="lightboxImage" src="" alt="Foto galeri masjid">
- <p class="lightbox-caption" id="lightboxCaption"></p>
+ <img id="lightboxImage" src="" alt="Foto galeri masjid"><p class="lightbox-caption" id="lightboxCaption"></p>
 </div>
-
-<footer>
- <strong>MASJID JAMIK AL-MUNAWWARAH MEULAYO</strong>
- <p>Rumah Ibadah, Pusat Persatuan Umat.</p>
- <small>© <span id="year"></span> Masjid Meulayo. Hak cipta dilindungi.</small>
-</footer>
-
+<footer><strong>MASJID JAMIK AL-MUNAWWARAH MEULAYO</strong><p>Rumah Ibadah, Pusat Persatuan Umat.</p><small>© <span id="year"></span> Masjid Meulayo. Hak cipta dilindungi.</small></footer>
 <button class="share-btn" type="button" onclick="shareWebsite()">↗ Bagikan</button>
 <a class="wa" href="https://wa.me/6285206648762" target="_blank" rel="noopener">WhatsApp</a>
-
 <script>
 const WHATSAPP="6285206648762";
 const PRAYER_CONFIG={latitude:5.55,longitude:95.4167,method:20,school:0,timezone:"Asia/Jakarta"};
 let prayerTarget=null;
 let prayerTimer=null;
-
-function toggleMenu(){document.getElementById("navMenu").classList.toggle("open")}
-function closeMenu(){document.getElementById("navMenu").classList.remove("open")}
+function toggleMenu(){
+ const menu=document.getElementById("navMenu"),button=document.getElementById("menuButton");
+ const open=menu.classList.toggle("open");
+ if(button)button.setAttribute("aria-expanded",String(open));
+}
+function closeMenu(){
+ const menu=document.getElementById("navMenu"),button=document.getElementById("menuButton");
+ menu.classList.remove("open");
+ if(button)button.setAttribute("aria-expanded","false");
+}
 function escapeHTML(value){
  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 }
@@ -433,14 +412,8 @@ async function getJSON(path){
  if(!response.ok)throw new Error("HTTP "+response.status);
  return await response.json();
 }
-
-/* BAGIKAN WEBSITE */
 async function shareWebsite(){
- const shareData={
-  title:"Masjid Jamik Al-Munawwarah Meulayo",
-  text:"Kunjungi website resmi Masjid Jamik Al-Munawwarah Meulayo. Mari bersama memakmurkan masjid dan mempererat ukhuwah.",
-  url:window.location.href
- };
+ const shareData={title:"Masjid Jamik Al-Munawwarah Meulayo",text:"Kunjungi website resmi Masjid Jamik Al-Munawwarah Meulayo. Mari bersama memakmurkan masjid dan mempererat ukhuwah.",url:window.location.href};
  if(navigator.share){
   try{await navigator.share(shareData)}
   catch(error){if(error.name!=="AbortError"){console.error(error);copyWebsiteLink()}}
@@ -451,78 +424,44 @@ async function copyWebsiteLink(){
  try{await navigator.clipboard.writeText(link);alert("Tautan website berhasil disalin. Silakan bagikan kepada keluarga dan jamaah.")}
  catch(error){window.prompt("Salin tautan website ini:",link)}
 }
-
-/* SALIN REKENING DONASI */
 async function copyDonationAccount(account,type){
  try{
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-   await navigator.clipboard.writeText(account);
-   alert("Nomor rekening "+type+" berhasil disalin: "+account);
-  }else{
-   window.prompt("Salin nomor rekening "+type+":",account);
-  }
- }catch(error){
-  window.prompt("Salin nomor rekening "+type+":",account);
- }
+  if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(account);alert("Nomor rekening "+type+" berhasil disalin: "+account)}
+  else{window.prompt("Salin nomor rekening "+type+":",account)}
+ }catch(error){window.prompt("Salin nomor rekening "+type+":",account)}
 }
-
-/* KONFIRMASI DONASI WHATSAPP */
 function confirmDonation(event,type){
  event.preventDefault();
- const message="Assalamu'alaikum, saya ingin mengonfirmasi transfer untuk "+type+
- ". Mohon informasi lebih lanjut dari pengurus Masjid Jamik Al-Munawwarah Meulayo. Terima kasih.";
- const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message);
- window.open(url,"_blank","noopener");
+ const message="Assalamu'alaikum, saya ingin mengonfirmasi transfer untuk "+type+". Mohon informasi lebih lanjut dari pengurus Masjid Jamik Al-Munawwarah Meulayo. Terima kasih.";
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank","noopener");
 }
-
-/* TANGGAL DAN JADWAL SALAT */
 function getJakartaDateParts(date=new Date()){
- const parts=new Intl.DateTimeFormat("en-GB",{timeZone:PRAYER_CONFIG.timezone,day:"2-digit",month:"2-digit",year:"numeric"}).formatToParts(date);
- const result={};
+ const parts=new Intl.DateTimeFormat("en-GB",{timeZone:PRAYER_CONFIG.timezone,day:"2-digit",month:"2-digit",year:"numeric"}).formatToParts(date),result={};
  parts.forEach(part=>{if(part.type!=="literal")result[part.type]=part.value});
  return result;
 }
-function getISODate(){
- const p=getJakartaDateParts();
- return p.year+"-"+p.month+"-"+p.day;
-}
+function getISODate(){const p=getJakartaDateParts();return p.year+"-"+p.month+"-"+p.day}
 function getTomorrowISO(){
- const p=getJakartaDateParts();
- const next=new Date(Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day)+1));
+ const p=getJakartaDateParts(),next=new Date(Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day)+1));
  return next.getUTCFullYear()+"-"+String(next.getUTCMonth()+1).padStart(2,"0")+"-"+String(next.getUTCDate()).padStart(2,"0");
 }
 function isoToApiDate(iso){const p=iso.split("-");return p[2]+"-"+p[1]+"-"+p[0]}
-function formatIndonesianDate(){
- return new Intl.DateTimeFormat("id-ID",{timeZone:PRAYER_CONFIG.timezone,weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
-}
-function cleanPrayerTime(value){
- const match=String(value||"").match(/\d{1,2}:\d{2}/);
- return match?match[0].padStart(5,"0"):"--:--";
-}
+function formatIndonesianDate(){return new Intl.DateTimeFormat("id-ID",{timeZone:PRAYER_CONFIG.timezone,weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date())}
+function cleanPrayerTime(value){const match=String(value||"").match(/\d{1,2}:\d{2}/);return match?match[0].padStart(5,"0"):"--:--"}
 async function fetchPrayerDay(isoDate){
- const params=new URLSearchParams({
-  latitude:String(PRAYER_CONFIG.latitude),longitude:String(PRAYER_CONFIG.longitude),
-  method:String(PRAYER_CONFIG.method),school:String(PRAYER_CONFIG.school),
-  timezonestring:PRAYER_CONFIG.timezone
- });
- const url="https://api.aladhan.com/v1/timings/"+isoToApiDate(isoDate)+"?"+params.toString();
- const response=await fetch(url,{cache:"no-store"});
+ const params=new URLSearchParams({latitude:String(PRAYER_CONFIG.latitude),longitude:String(PRAYER_CONFIG.longitude),method:String(PRAYER_CONFIG.method),school:String(PRAYER_CONFIG.school),timezonestring:PRAYER_CONFIG.timezone});
+ const response=await fetch("https://api.aladhan.com/v1/timings/"+isoToApiDate(isoDate)+"?"+params.toString(),{cache:"no-store"});
  if(!response.ok)throw new Error("Server jadwal memberikan HTTP "+response.status);
  const result=await response.json();
  if(result.code!==200||!result.data||!result.data.timings)throw new Error(result.status||"Data jadwal tidak tersedia.");
  return result.data;
 }
 function displayPrayerTimes(data){
- const timings=data.timings;
- const prayers=[{key:"Fajr",label:"Subuh"},{key:"Dhuhr",label:"Zuhur"},{key:"Asr",label:"Asar"},{key:"Maghrib",label:"Magrib"},{key:"Isha",label:"Isya"}];
- document.getElementById("prayerGrid").innerHTML=prayers.map(p=>
-  '<div class="prayer-item" id="prayer-'+p.key+'"><span>'+p.label+'</span><strong>'+escapeHTML(cleanPrayerTime(timings[p.key]))+'</strong></div>'
- ).join("");
+ const timings=data.timings,prayers=[{key:"Fajr",label:"Subuh"},{key:"Dhuhr",label:"Zuhur"},{key:"Asr",label:"Asar"},{key:"Maghrib",label:"Magrib"},{key:"Isha",label:"Isya"}];
+ document.getElementById("prayerGrid").innerHTML=prayers.map(p=>'<div class="prayer-item" id="prayer-'+p.key+'"><span>'+p.label+'</span><strong>'+escapeHTML(cleanPrayerTime(timings[p.key]))+'</strong></div>').join("");
  document.getElementById("prayerGregorian").textContent=formatIndonesianDate();
  const hijri=data.date&&data.date.hijri;
- document.getElementById("prayerHijri").textContent=hijri&&hijri.day&&hijri.month&&hijri.year?
-  "Tanggal Hijriah: "+hijri.day+" "+(hijri.month.en||hijri.month.ar||"")+" "+hijri.year+" H":
-  "Tanggal Hijriah tidak tersedia dari sumber data.";
+ document.getElementById("prayerHijri").textContent=hijri&&hijri.day&&hijri.month&&hijri.year?"Tanggal Hijriah: "+hijri.day+" "+(hijri.month.en||hijri.month.ar||"")+" "+hijri.year+" H":"Tanggal Hijriah tidak tersedia dari sumber data.";
 }
 function buildPrayerDateTime(isoDate,time){
  const safeTime=cleanPrayerTime(time);
@@ -534,22 +473,15 @@ function setNextPrayer(todayData,tomorrowData){
  const todayISO=getISODate(),tomorrowISO=getTomorrowISO(),now=Date.now();
  let upcoming=null;
  for(const prayer of prayers){
-  const time=todayData.timings[prayer.key];
-  const target=buildPrayerDateTime(todayISO,time);
-  if(target&&target.getTime()>now){
-   upcoming={key:prayer.key,label:prayer.label,time:cleanPrayerTime(time),date:todayISO,target};
-   break;
-  }
+  const time=todayData.timings[prayer.key],target=buildPrayerDateTime(todayISO,time);
+  if(target&&target.getTime()>now){upcoming={key:prayer.key,label:prayer.label,time:cleanPrayerTime(time),date:todayISO,target};break}
  }
  if(!upcoming){
   const fajr=tomorrowData.timings.Fajr,target=buildPrayerDateTime(tomorrowISO,fajr);
   if(target)upcoming={key:"Fajr",label:"Subuh",time:cleanPrayerTime(fajr),date:tomorrowISO,target};
  }
  document.querySelectorAll(".prayer-item").forEach(item=>item.classList.remove("next"));
- if(upcoming&&upcoming.date===todayISO){
-  const active=document.getElementById("prayer-"+upcoming.key);
-  if(active)active.classList.add("next");
- }
+ if(upcoming&&upcoming.date===todayISO){const active=document.getElementById("prayer-"+upcoming.key);if(active)active.classList.add("next")}
  prayerTarget=upcoming;
  if(upcoming){
   document.getElementById("nextPrayerName").textContent=upcoming.label;
@@ -565,13 +497,8 @@ function updatePrayerCountdown(){
  const display=document.getElementById("prayerCountdown");
  if(!display||!prayerTarget||!prayerTarget.target){if(display)display.textContent="--:--:--";return}
  const difference=prayerTarget.target.getTime()-Date.now();
- if(difference<=0){
-  display.textContent="00:00:00";
-  document.getElementById("prayerStatus").textContent="Waktu salat berikutnya telah tiba. Jadwal sedang diperbarui.";
-  return;
- }
- const total=Math.floor(difference/1000);
- const hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;
+ if(difference<=0){display.textContent="00:00:00";document.getElementById("prayerStatus").textContent="Waktu salat berikutnya telah tiba. Jadwal sedang diperbarui.";return}
+ const total=Math.floor(difference/1000),hours=Math.floor(total/3600),minutes=Math.floor((total%3600)/60),seconds=total%60;
  display.textContent=String(hours).padStart(2,"0")+":"+String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
 }
 async function loadPrayerTimes(){
@@ -580,8 +507,7 @@ async function loadPrayerTimes(){
  if(status)status.textContent="Mengambil jadwal salat Blang Bintang...";
  try{
   const results=await Promise.all([fetchPrayerDay(getISODate()),fetchPrayerDay(getTomorrowISO())]);
-  displayPrayerTimes(results[0]);
-  setNextPrayer(results[0],results[1]);
+  displayPrayerTimes(results[0]);setNextPrayer(results[0],results[1]);
   if(status)status.textContent="Jadwal berhasil diperbarui. Terakhir diperbarui: "+new Intl.DateTimeFormat("id-ID",{timeZone:PRAYER_CONFIG.timezone,hour:"2-digit",minute:"2-digit",second:"2-digit"}).format(new Date())+" WIB.";
  }catch(error){
   console.error("Jadwal salat:",error);
@@ -590,63 +516,40 @@ async function loadPrayerTimes(){
   document.getElementById("nextPrayerName").textContent="Data belum tersedia";
   document.getElementById("nextPrayerTime").textContent="Silakan perbarui jadwal.";
   document.getElementById("prayerCountdown").textContent="--:--:--";
- }finally{
-  if(button){button.disabled=false;button.textContent="↻ Perbarui Jadwal Salat"}
- }
+ }finally{if(button){button.disabled=false;button.textContent="↻ Perbarui Jadwal Salat"}}
 }
-
-/* AGENDA */
 async function loadActivities(){
  const list=document.getElementById("activityList");
  try{
-  const data=await getJSON("./data/kegiatan.json");
-  const items=Array.isArray(data)?data.filter(x=>x&&(x.published===true||x.published==="true")):[];
+  const data=await getJSON("./data/kegiatan.json"),items=Array.isArray(data)?data.filter(x=>x&&(x.published===true||x.published==="true")):[];
   if(!items.length){list.innerHTML='<p class="news-empty">Belum ada agenda kegiatan yang diterbitkan.</p>';return}
   items.sort((a,b)=>String(a.date||"9999-99-99").localeCompare(String(b.date||"9999-99-99")));
-  list.innerHTML=items.map(item=>
-   '<article class="card">'+(item.image?'<img src="'+escapeHTML(imageURL(item.image))+'" alt="Foto kegiatan">':'')+
-   '<div class="card-body"><small>AGENDA & KEGIATAN MASJID</small><h3>'+escapeHTML(item.title||"Kegiatan Masjid")+'</h3>'+
-   '<p>'+escapeHTML(item.description||"")+'</p>'+
-   (item.date?'<p>📅 Tanggal: '+escapeHTML(item.date)+'</p>':'')+
-   (item.time?'<p>🕒 Waktu: '+escapeHTML(item.time)+'</p>':'')+
-   (item.location?'<p>📍 Tempat: '+escapeHTML(item.location)+'</p>':'')+
-   '</div></article>'
-  ).join("");
+  list.innerHTML=items.map(item=>'<article class="card">'+(item.image?'<img src="'+escapeHTML(imageURL(item.image))+'" alt="Foto kegiatan" loading="lazy">':'')+
+   '<div class="card-body"><small>AGENDA & KEGIATAN MASJID</small><h3>'+escapeHTML(item.title||"Kegiatan Masjid")+'</h3><p>'+escapeHTML(item.description||"")+'</p>'+
+   (item.date?'<p>📅 Tanggal: '+escapeHTML(item.date)+'</p>':'')+(item.time?'<p>🕒 Waktu: '+escapeHTML(item.time)+'</p>':'')+
+   (item.location?'<p>📍 Tempat: '+escapeHTML(item.location)+'</p>':'')+'</div></article>').join("");
  }catch(error){console.error("Kegiatan:",error);list.innerHTML='<p class="news-empty">Data kegiatan belum dapat dimuat. Periksa data/kegiatan.json.</p>'}
 }
-
-/* BERITA */
 async function loadNews(){
  const list=document.getElementById("newsList");
  try{
-  const data=await getJSON("./data/berita.json");
-  const items=Array.isArray(data)?data.filter(x=>x&&(x.published===true||x.published==="true")):[];
+  const data=await getJSON("./data/berita.json"),items=Array.isArray(data)?data.filter(x=>x&&(x.published===true||x.published==="true")):[];
   if(!items.length){list.innerHTML='<p class="news-empty">Belum ada berita yang diterbitkan.</p>';return}
   items.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
-  list.innerHTML=items.map(item=>
-   '<article class="card news">'+(item.image?'<img src="'+escapeHTML(imageURL(item.image))+'" alt="Foto berita">':'')+
-   '<div class="card-body"><small>'+escapeHTML(item.category||"INFORMASI")+'</small>'+
-   '<h3>'+escapeHTML(item.title||"Berita Masjid")+'</h3>'+
-   '<small class="news-date">'+escapeHTML(item.date||"")+'</small>'+
-   '<p>'+escapeHTML(item.excerpt||item.body||"")+'</p></div></article>'
-  ).join("");
+  list.innerHTML=items.map(item=>'<article class="card news">'+(item.image?'<img src="'+escapeHTML(imageURL(item.image))+'" alt="Foto berita" loading="lazy">':'')+
+   '<div class="card-body"><small>'+escapeHTML(item.category||"INFORMASI")+'</small><h3>'+escapeHTML(item.title||"Berita Masjid")+'</h3>'+
+   '<small class="news-date">'+escapeHTML(item.date||"")+'</small><p>'+escapeHTML(item.excerpt||item.body||"")+'</p></div></article>').join("");
   searchNews();
  }catch(error){console.error("Berita:",error);list.innerHTML='<p class="news-empty">Berita belum dapat dimuat. Periksa data/berita.json.</p>'}
 }
 function searchNews(){
- const input=document.getElementById("searchNews");
- if(!input)return;
+ const input=document.getElementById("searchNews");if(!input)return;
  const query=input.value.toLowerCase().trim();
- document.querySelectorAll("#newsList .news").forEach(card=>{
-  card.style.display=card.innerText.toLowerCase().includes(query)?"block":"none";
- });
+ document.querySelectorAll("#newsList .news").forEach(card=>{card.style.display=card.innerText.toLowerCase().includes(query)?"block":"none"});
 }
-
-/* GALERI */
 function formatGalleryDate(value){
  if(!value)return "";
- const parts=String(value).split("-");
- if(parts.length!==3)return String(value);
+ const parts=String(value).split("-");if(parts.length!==3)return String(value);
  const date=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
  if(Number.isNaN(date.getTime()))return String(value);
  return new Intl.DateTimeFormat("id-ID",{day:"numeric",month:"long",year:"numeric"}).format(date);
@@ -655,19 +558,16 @@ function openGalleryLightbox(src,title){
  document.getElementById("lightboxImage").src=src;
  document.getElementById("lightboxImage").alt=title||"Foto galeri masjid";
  document.getElementById("lightboxCaption").textContent=title||"Dokumentasi Masjid";
- document.getElementById("galleryLightbox").classList.add("open");
- document.body.style.overflow="hidden";
+ document.getElementById("galleryLightbox").classList.add("open");document.body.style.overflow="hidden";
 }
 function closeGalleryLightbox(){
  document.getElementById("galleryLightbox").classList.remove("open");
- document.getElementById("lightboxImage").src="";
- document.body.style.overflow="";
+ document.getElementById("lightboxImage").src="";document.body.style.overflow="";
 }
 async function loadGallery(){
  const list=document.getElementById("galleryList");
  try{
-  const data=await getJSON("./data/galeri.json");
-  const items=Array.isArray(data)?data.filter(x=>x&&(x.published===true||x.published==="true")):[];
+  const data=await getJSON("./data/galeri.json"),items=Array.isArray(data)?data.filter(x=>x&&(x.published===true||x.published==="true")):[];
   if(!items.length){list.innerHTML='<p class="gallery-empty">Belum ada foto galeri yang diterbitkan.</p>';return}
   items.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
   list.innerHTML=items.map((item,index)=>{
@@ -677,34 +577,25 @@ async function loadGallery(){
     const url=imageURL(photo);
     return '<img class="gallery-photo" src="'+escapeHTML(url)+'" alt="'+safeTitle+' - Foto '+(photoIndex+1)+'" loading="lazy" data-gallery-src="'+escapeHTML(url)+'" data-gallery-title="'+safeTitle+'">';
    }).join("")+'</div>':'<div class="gallery-empty">Foto belum tersedia.</div>';
-   return '<article class="gallery-card" data-gallery-card="'+index+'">'+photoHTML+
-    '<div class="gallery-card-body"><h3>'+safeTitle+'</h3>'+
+   return '<article class="gallery-card" data-gallery-card="'+index+'">'+photoHTML+'<div class="gallery-card-body"><h3>'+safeTitle+'</h3>'+
     (item.date?'<p class="gallery-date">📅 '+escapeHTML(formatGalleryDate(item.date))+'</p>':'')+
-    (item.description?'<p class="gallery-description">'+escapeHTML(item.description)+'</p>':'')+
-    '</div></article>';
+    (item.description?'<p class="gallery-description">'+escapeHTML(item.description)+'</p>':'')+'</div></article>';
   }).join("");
  }catch(error){console.error("Galeri:",error);list.innerHTML='<p class="gallery-empty">Galeri belum dapat dimuat. Periksa data/galeri.json.</p>'}
 }
 document.getElementById("galleryList").addEventListener("click",function(event){
- const photo=event.target.closest(".gallery-photo");
- if(!photo)return;
+ const photo=event.target.closest(".gallery-photo");if(!photo)return;
  openGalleryLightbox(photo.dataset.gallerySrc,photo.dataset.galleryTitle);
 });
-document.getElementById("galleryLightbox").addEventListener("click",function(event){
- if(event.target===this)closeGalleryLightbox();
-});
+document.getElementById("galleryLightbox").addEventListener("click",function(event){if(event.target===this)closeGalleryLightbox()});
 document.addEventListener("keydown",function(event){if(event.key==="Escape")closeGalleryLightbox()});
-
-/* STRUKTUR PENGURUS */
 async function loadOrganization(){
  const chart=document.getElementById("orgChart");
  try{
-  const data=await getJSON("./data/pengurus.json");
-  const items=Array.isArray(data)?data.filter(x=>x&&(x.published===true||x.published==="true")&&x.name&&x.name.trim()):[];
+  const data=await getJSON("./data/pengurus.json"),items=Array.isArray(data)?data.filter(x=>x&&(x.published===true||x.published==="true")&&x.name&&x.name.trim()):[];
   if(!items.length){chart.innerHTML='<p class="news-empty">Data pengurus belum diterbitkan. Silakan lengkapi melalui Pages CMS.</p>';return}
   items.sort((a,b)=>(Number(a.order)||99)-(Number(b.order)||99));
-  const makeCard=item=>'<div class="org-card"><strong>'+escapeHTML(item.position||"Pengurus")+'</strong><span>'+escapeHTML(item.name)+'</span>'+
-   (item.period?'<span>Periode '+escapeHTML(item.period)+'</span>':'')+'</div>';
+  const makeCard=item=>'<div class="org-card"><strong>'+escapeHTML(item.position||"Pengurus")+'</strong><span>'+escapeHTML(item.name)+'</span>'+(item.period?'<span>Periode '+escapeHTML(item.period)+'</span>':'')+'</div>';
   const top=items.filter(x=>Number(x.order)===1),second=items.filter(x=>Number(x.order)===2),rest=items.filter(x=>Number(x.order)>2);
   let html="";
   if(top.length)html+='<div class="org-level">'+top.map(item=>'<div class="org-card top"><strong>'+escapeHTML(item.position)+'</strong><span>'+escapeHTML(item.name)+'</span>'+(item.period?'<span>Periode '+escapeHTML(item.period)+'</span>':'')+'</div>').join("")+'</div>';
@@ -713,55 +604,30 @@ async function loadOrganization(){
   chart.innerHTML=html;
  }catch(error){console.error("Pengurus:",error);chart.innerHTML='<p class="news-empty">Struktur pengurus belum dapat dimuat. Periksa data/pengurus.json.</p>'}
 }
-
-/* KEUANGAN */
 async function loadFinance(){
  const rows=document.getElementById("financeRows"),status=document.getElementById("financeStatus"),note=document.getElementById("financeNote");
  try{
-  const data=await getJSON("./data/keuangan.json");
-  const items=Array.isArray(data)?data.filter(x=>x&&(x.published===true||x.published==="true")):[];
-  if(!items.length){
-   status.textContent="Menunggu Rekap Bendahara";
-   rows.innerHTML='<tr><td colspan="4">Belum ada transaksi yang diterbitkan.</td></tr>';
-   note.textContent="Saldo dan transaksi akan ditampilkan setelah data diverifikasi dan diterbitkan oleh bendahara.";
-   return;
-  }
+  const data=await getJSON("./data/keuangan.json"),items=Array.isArray(data)?data.filter(x=>x&&(x.published===true||x.published==="true")):[];
+  if(!items.length){status.textContent="Menunggu Rekap Bendahara";rows.innerHTML='<tr><td colspan="4">Belum ada transaksi yang diterbitkan.</td></tr>';note.textContent="Saldo dan transaksi akan ditampilkan setelah data diverifikasi dan diterbitkan oleh bendahara.";return}
   items.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
-  status.textContent="Data transaksi tersedia";
-  note.textContent="Berikut transaksi keuangan yang telah diterbitkan oleh pengurus.";
+  status.textContent="Data transaksi tersedia";note.textContent="Berikut transaksi keuangan yang telah diterbitkan oleh pengurus.";
   rows.innerHTML=items.map(item=>{
-   const type=item.transaction_type||item.type||item.jenis||"-";
-   const amount=item.amount??item.jumlah??item.nominal;
+   const type=item.transaction_type||item.type||item.jenis||"-",amount=item.amount??item.jumlah??item.nominal;
    return '<tr><td>'+escapeHTML(item.date||"-")+'</td><td>'+escapeHTML(item.description||item.keterangan||"-")+'</td><td>'+escapeHTML(type)+'</td><td>'+rupiah(amount)+'</td></tr>';
   }).join("");
  }catch(error){
-  console.error("Keuangan:",error);
-  status.textContent="Data belum dapat dimuat";
-  note.textContent="Silakan periksa file data/keuangan.json.";
+  console.error("Keuangan:",error);status.textContent="Data belum dapat dimuat";note.textContent="Silakan periksa file data/keuangan.json.";
   rows.innerHTML='<tr><td colspan="4">Data keuangan belum dapat dimuat.</td></tr>';
  }
 }
-
-/* FORM KONTAK WHATSAPP */
 function sendMessage(event){
  event.preventDefault();
- const name=document.getElementById("sender").value.trim();
- const phone=document.getElementById("phone").value.trim();
- const message=document.getElementById("message").value.trim();
+ const name=document.getElementById("sender").value.trim(),phone=document.getElementById("phone").value.trim(),message=document.getElementById("message").value.trim();
  const text="Assalamu'alaikum, saya "+name+"\nNomor HP: "+phone+"\nPesan: "+message;
- const url="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text);
- window.open(url,"_blank","noopener");
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(text),"_blank","noopener");
 }
-
-/* JALANKAN FITUR */
 document.getElementById("year").textContent=new Date().getFullYear();
-loadPrayerTimes();
-loadActivities();
-loadNews();
-loadGallery();
-loadOrganization();
-loadFinance();
-
+loadPrayerTimes();loadActivities();loadNews();loadGallery();loadOrganization();loadFinance();
 if(prayerTimer)clearInterval(prayerTimer);
 prayerTimer=setInterval(updatePrayerCountdown,1000);
 setInterval(()=>loadPrayerTimes(),30*60*1000);

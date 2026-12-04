@@ -355,6 +355,26 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  z-index:99;font-weight:bold
 }
 
+/* TOMBOL BAGIKAN WEBSITE */
+.share-btn{
+ position:fixed;
+ left:18px;
+ bottom:18px;
+ background:var(--green);
+ color:white;
+ padding:12px 17px;
+ border:1px solid var(--gold);
+ border-radius:40px;
+ box-shadow:0 4px 15px #0003;
+ z-index:99;
+ font-weight:bold;
+ cursor:pointer;
+ font-size:14px;
+ font-family:Arial,Helvetica,sans-serif;
+}
+.share-btn:hover{background:var(--green2)}
+.share-btn:active{transform:scale(.97)}
+
 @media(max-width:760px){
  .menu-btn{display:block}
  nav{
@@ -380,6 +400,8 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  .countdown{font-size:24px!important}
  .lightbox{padding:12px}
  .lightbox img{max-width:100%;max-height:80vh}
+ .share-btn{left:12px;bottom:14px;padding:11px 14px}
+ .wa{right:12px;bottom:14px;padding:11px 14px}
 }
 </style>
 </head>
@@ -420,7 +442,6 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  </div>
 </section>
 
-<!-- JADWAL SALAT MANDIRI -->
 <section class="prayer-section" id="jadwal">
  <div class="container">
   <div class="section-head">
@@ -428,34 +449,27 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
    <h2>Jadwal Salat</h2>
    <p>Jadwal salat untuk wilayah Blang Bintang, Aceh Besar.</p>
   </div>
-
   <div class="prayer-box">
    <div class="prayer-location">
     <strong>📍 Blang Bintang, Aceh Besar, Aceh</strong>
    </div>
-
    <div class="prayer-date" id="prayerGregorian">Memuat tanggal...</div>
    <div class="prayer-hijri" id="prayerHijri">Memuat tanggal Hijriah...</div>
-
    <div class="prayer-grid" id="prayerGrid">
     <div class="news-empty">Mengambil jadwal salat...</div>
    </div>
-
    <div class="next-prayer">
     <small>WAKTU SALAT BERIKUTNYA</small>
     <strong id="nextPrayerName">Sedang memuat...</strong>
     <strong class="countdown" id="prayerCountdown">--:--:--</strong>
     <small id="nextPrayerTime">Menunggu data jadwal</small>
    </div>
-
    <p class="prayer-status" id="prayerStatus" aria-live="polite">
     Menghubungkan ke sumber data jadwal salat...
    </p>
-
    <button class="prayer-refresh" id="refreshPrayer" type="button" onclick="loadPrayerTimes(true)">
     ↻ Perbarui Jadwal Salat
    </button>
-
    <p class="prayer-note">
     Sumber perhitungan: AlAdhan API, metode Kementerian Agama RI (metode 20).
     Waktu perlu dicocokkan dengan jadwal resmi Kemenag setempat.
@@ -495,7 +509,6 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  </div>
 </section>
 
-<!-- AGENDA DAN KEGIATAN -->
 <section id="kegiatan">
  <div class="container">
   <div class="section-head">
@@ -523,7 +536,6 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  </div>
 </section>
 
-<!-- GALERI MASJID -->
 <section id="galeri">
  <div class="container">
   <div class="section-head">
@@ -625,7 +637,6 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
 
 </main>
 
-<!-- PEMBESAR FOTO GALERI -->
 <div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Foto galeri">
  <button class="lightbox-close" type="button" onclick="closeGalleryLightbox()" aria-label="Tutup foto">×</button>
  <img id="lightboxImage" src="" alt="Foto galeri masjid">
@@ -637,6 +648,11 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  <p>Rumah Ibadah, Pusat Persatuan Umat.</p>
  <small>© <span id="year"></span> Masjid Meulayo. Hak cipta dilindungi.</small>
 </footer>
+
+<!-- TOMBOL BAGIKAN WEBSITE -->
+<button class="share-btn" type="button" onclick="shareWebsite()">
+ ↗ Bagikan
+</button>
 
 <a class="wa" href="https://wa.me/6285206648762" target="_blank" rel="noopener">WhatsApp</a>
 
@@ -684,6 +700,39 @@ async function getJSON(path){
  const response=await fetch(path+"?update="+Date.now(),{cache:"no-store"});
  if(!response.ok) throw new Error("HTTP "+response.status);
  return await response.json();
+}
+
+/* FUNGSI BAGIKAN WEBSITE */
+async function shareWebsite(){
+ const shareData={
+  title:"Masjid Jamik Al-Munawwarah Meulayo",
+  text:"Kunjungi website resmi Masjid Jamik Al-Munawwarah Meulayo. Mari bersama memakmurkan masjid dan mempererat ukhuwah.",
+  url:window.location.href
+ };
+
+ if(navigator.share){
+  try{
+   await navigator.share(shareData);
+  }catch(error){
+   if(error.name!=="AbortError"){
+    console.error("Bagikan website:",error);
+    copyWebsiteLink();
+   }
+  }
+ }else{
+  copyWebsiteLink();
+ }
+}
+
+async function copyWebsiteLink(){
+ const link=window.location.href;
+
+ try{
+  await navigator.clipboard.writeText(link);
+  alert("Tautan website berhasil disalin. Silakan bagikan kepada keluarga dan jamaah.");
+ }catch(error){
+  window.prompt("Salin tautan website ini:",link);
+ }
 }
 
 /* FUNGSI TANGGAL WILAYAH ACEH */
@@ -1233,7 +1282,6 @@ loadFinance();
 if(prayerTimer) clearInterval(prayerTimer);
 prayerTimer=setInterval(updatePrayerCountdown,1000);
 
-/* Perbarui data jadwal salat secara berkala */
 setInterval(()=>{
  loadPrayerTimes();
 },30*60*1000);

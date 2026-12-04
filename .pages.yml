@@ -40,18 +40,24 @@ content:
     list: true
     fields:
       - name: title
-        label: Judul Foto
+        label: Judul Dokumentasi
         type: string
         required: true
       - name: date
         label: Tanggal Kegiatan
         type: date
       - name: image
-        label: Unggah Foto
+        label: Foto Utama
         type: image
-        required: true
+      - name: images
+        label: Unggah Beberapa Foto Sekaligus
+        type: image
+        options:
+          multiple:
+            max: 12
+          unique: true
       - name: description
-        label: Keterangan Foto
+        label: Keterangan Dokumentasi
         type: text
       - name: published
         label: Tampilkan di Website
@@ -68,7 +74,7 @@ content:
         type: date
         required: true
       - name: transaction_type
-        label: Jenis Transaksi (Pemasukan/Pengeluaran/Saldo Awal)
+        label: Jenis Transaksi
         type: string
         required: true
       - name: description
@@ -100,10 +106,10 @@ content:
         label: Masa Jabatan
         type: string
       - name: order
-        label: Urutan Tampilan
+        label: Urutan
         type: number
       - name: published
-        label: Tampilkan kepada Jamaah
+        label: Tampilkan di Website
         type: boolean
 
   - name: kegiatan
@@ -117,17 +123,24 @@ content:
         type: string
         required: true
       - name: date
-        label: Tanggal Kegiatan
+        label: Tanggal
         type: date
       - name: time
-        label: Waktu Kegiatan
+        label: Waktu
         type: string
       - name: location
-        label: Lokasi
+        label: Tempat
         type: string
       - name: description
         label: Keterangan Kegiatan
         type: text
+      - name: image
+        label: Foto Kegiatan
+        type: image
       - name: published
-        label: Tampilkan kepada Jamaah
+        label: Tampilkan di Website
         type: boolean
+
+settings:
+  content:
+    merge: true

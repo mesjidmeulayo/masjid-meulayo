@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b2b">
+<title>Jadwal Kegiatan - Masjid Meulayo</title>
+<style>
+:root{--green:#073b2b;--green2:#0d6045;--gold:#d6b56d;--cream:#f7f5ed}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;color:#26352d;background:#f7f5ed;line-height:1.7}
+header{background:var(--green);color:white;padding:22px 18px;text-align:center}
+header h1{font-family:Georgia,serif;font-size:27px}
+header p{color:#e5d8b7;font-size:14px}
+main{max-width:900px;margin:35px auto;padding:0 16px}
+.intro{text-align:center;margin-bottom:25px}
+.intro h2{color:var(--green);font-family:Georgia,serif;font-size:30px}
+.intro p{color:#69736c}
+.card{background:white;padding:22px;margin-bottom:17px;border-radius:10px;border-left:5px solid var(--gold);box-shadow:0 4px 15px #0000000c}
+.card h3{color:var(--green);font-size:20px;margin-bottom:8px}
+.meta{font-size:14px;color:#68746c;margin:5px 0}
+.description{margin-top:12px;white-space:pre-line}
+.empty{background:white;text-align:center;padding:25px;border-radius:9px;color:#68746c}
+.back{display:inline-block;margin:20px 0;background:var(--green);color:white;padding:10px 18px;border-radius:6px;text-decoration:none}
+footer{text-align:center;background:#04271d;color:#dce8df;padding:25px;margin-top:40px}
+footer strong{color:var(--gold)}
+</style>
+</head>
+<body>
+<header>
+<h1>Masjid Jamik Al-Munawwarah</h1>
+<p>Meulayo • Aceh Besar</p>
+</header>
+
+<main>
+<div class="intro">
+<h2>Jadwal Kegiatan Mendatang</h2>
+<p>Informasi agenda kegiatan Masjid Jamik Al-Munawwarah Meulayo.</p>
+</div>
+
+<div id="scheduleList">
+<div class="empty">Memuat jadwal kegiatan...</div>
+</div>
+
+<a class="back" href="./index.html#kegiatan">← Kembali ke Website Masjid</a>
+</main>
+
+<footer>
+<strong>MASJID JAMIK AL-MUNAWWARAH MEULAYO</strong>
+<p>Rumah Ibadah, Pusat Persatuan Umat.</p>
+</footer>
+
+<script>
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+function parseDate(value){
+ if(!value)return null;
+ const parts=String(value).slice(0,10).split("-");
+ if(parts.length!==3)return null;
+ const date=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
+ return isNaN(date.getTime())?null:date;
+}
+
+function formatDate(value){
+ const date=parseDate(value);
+ return date?date.toLocaleDateString("id-ID",{
+  weekday:"long",day:"numeric",month:"long",year:"numeric"
+ }):"-";
+}
+
+async function loadSchedule(){
+ const list=document.getElementById("scheduleList");
+ try{
+  const response=await fetch("./data/kegiatan.json?update="+Date.now(),{cache:"no-store"});
+  if(!response.ok)throw new Error("HTTP "+response.status);
+
+  const records=await response.json();
+  if(!Array.isArray(records))throw new Error("Format JSON tidak benar");
+
+  const today=new Date();
+  today.setHours(0,0,0,0);
+
+  const upcoming=records.filter(item=>{
+   const date=parseDate(item.date);
+   const published=item.published===true||item.published==="true";
+   return published&&date&&date>=today;
+  });
+
+  upcoming.sort((a,b)=>parseDate(a.date)-parseDate(b.date));
+
+  if(!upcoming.length){
+   list.innerHTML='<div class="empty">Belum ada jadwal kegiatan mendatang yang diterbitkan. Silakan periksa kembali informasi kegiatan melalui website masjid.</div>';
+   return;
+  }
+
+  list.innerHTML=upcoming.map(item=>
+   '<article class="card">'+
+   '<h3>'+escapeHTML(item.title||"Kegiatan Masjid")+'</h3>'+
+   '<div class="meta">📅 '+formatDate(item.date)+'</div>'+
+   (item.time?'<div class="meta">🕒 Waktu: '+escapeHTML(item.time)+'</div>':'')+
+   (item.location?'<div class="meta">📍 Lokasi: '+escapeHTML(item.location)+'</div>':'')+
+   (item.description?'<p class="description">'+escapeHTML(item.description)+'</p>':'')+
+   '</article>'
+  ).join("");
+
+ }catch(error){
+  console.error("Gagal memuat jadwal:",error);
+  list.innerHTML='<div class="empty">Jadwal belum dapat dimuat. Periksa file data/kegiatan.json.</div>';
+ }
+}
+
+loadSchedule();
+</script>
+</body>
+</html>

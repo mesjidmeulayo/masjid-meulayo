@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#073b2b">
 <meta name="description" content="Website resmi Masjid Jamik Al-Munawwarah Meulayo, Aceh Besar.">
 <title>Masjid Jamik Al-Munawwarah Meulayo</title>
+
 <style>
 :root{
  --green:#073b2b;
@@ -20,6 +21,7 @@
 html{scroll-behavior:smooth}
 body{font-family:Arial,Helvetica,sans-serif;color:var(--text);line-height:1.7}
 a{text-decoration:none;color:inherit}
+
 header{
  background:var(--green);color:white;position:sticky;top:0;
  z-index:100;box-shadow:0 3px 15px #0002
@@ -43,6 +45,7 @@ nav a:hover{color:var(--gold)}
  display:none;background:none;color:white;border:1px solid #ffffff66;
  padding:7px 12px;border-radius:5px;font-size:20px
 }
+
 .hero{
  min-height:520px;display:flex;align-items:center;color:white;
  background:linear-gradient(90deg,#04291fee,#063d2bc9,#063d2b55),
@@ -61,6 +64,7 @@ nav a:hover{color:var(--gold)}
  color:#183526;border:0;cursor:pointer
 }
 .btn-outline{border:1px solid white;color:white;background:transparent}
+
 section{padding:70px 20px}
 .container{max-width:1100px;margin:auto}
 .section-head{text-align:center;margin-bottom:35px}
@@ -69,6 +73,8 @@ section{padding:70px 20px}
  color:var(--green);font-family:Georgia,serif;font-size:32px;margin:8px 0
 }
 .section-head p{color:var(--muted)}
+.light{background:var(--cream)}
+
 .about-grid{
  display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center
 }
@@ -77,7 +83,7 @@ section{padding:70px 20px}
  font-family:Georgia,serif;color:var(--green);font-size:27px;margin:10px 0
 }
 .about-text p{margin-bottom:13px;color:#56645c}
-.light{background:var(--cream)}
+
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .card{
  background:white;border-radius:9px;overflow:hidden;
@@ -88,6 +94,7 @@ section{padding:70px 20px}
 .card-body small{color:#a27c32;font-weight:bold}
 .card-body h3{color:var(--green);margin:7px 0}
 .card-body p{font-size:14px;color:var(--muted);white-space:pre-line}
+
 .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .info{
  padding:24px;text-align:center;background:white;border-radius:8px;
@@ -96,6 +103,7 @@ section{padding:70px 20px}
 .info .symbol{font-size:30px}
 .info h3{color:var(--green);margin:8px 0}
 .info p{font-size:14px;color:var(--muted)}
+
 .search{
  display:block;width:100%;max-width:450px;margin:0 auto 25px;
  padding:13px;border:1px solid #ddd;border-radius:6px;font-size:15px
@@ -107,6 +115,20 @@ section{padding:70px 20px}
 .news-date{display:block;margin-top:6px;color:#8a928c!important;font-weight:normal!important}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .gallery img{width:100%;height:210px;object-fit:cover;border-radius:7px}
+.gallery figcaption{font-size:13px;color:var(--muted);padding:5px}
+
+.prayer-section{background:var(--cream)}
+.prayer-box{
+ max-width:850px;margin:auto;background:white;padding:20px;
+ border-radius:12px;box-shadow:0 5px 20px #0000000c
+}
+.prayer-box iframe{
+ width:100%;max-width:100%;height:400px;border:0;display:block
+}
+.prayer-note{
+ text-align:center;color:var(--muted);font-size:13px;margin-top:14px
+}
+
 .donation{
  background:linear-gradient(120deg,#063b2b,#0d6045);color:white;text-align:center
 }
@@ -129,6 +151,7 @@ section{padding:70px 20px}
  border:1px solid var(--gold);color:var(--gold);background:transparent;
  border-radius:5px;padding:9px 16px;margin-top:12px;cursor:pointer
 }
+
 .org-wrap{overflow-x:auto;padding:15px 5px}
 .org-chart{min-width:650px;text-align:center}
 .org-level{display:flex;justify-content:center;gap:14px;position:relative;margin:0 auto}
@@ -144,6 +167,7 @@ section{padding:70px 20px}
 .org-card.top span{color:#e7dfc9}
 .org-connector{width:2px;height:25px;background:#b8c8bd;margin:auto}
 .org-note{text-align:center;color:var(--muted);font-size:13px;margin-top:12px}
+
 .table-wrap{overflow-x:auto;background:white;border-radius:8px}
 table{width:100%;border-collapse:collapse;min-width:560px}
 th,td{padding:12px 14px;border-bottom:1px solid #e8ece8;text-align:left;font-size:14px}
@@ -176,6 +200,7 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  padding:12px 17px;border-radius:40px;box-shadow:0 4px 15px #0003;
  z-index:99;font-weight:bold
 }
+
 @media(max-width:760px){
  .menu-btn{display:block}
  nav{
@@ -192,9 +217,12 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  .gallery img{height:145px}
  section{padding:52px 18px}
  .section-head h2{font-size:28px}
+ .prayer-box{padding:10px}
+ .prayer-box iframe{height:420px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -207,7 +235,8 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
   <nav id="navMenu">
    <a href="#home" onclick="closeMenu()">BERANDA</a>
    <a href="#profil" onclick="closeMenu()">PROFIL</a>
-   <a href="#kegiatan" onclick="closeMenu()">KEGIATAN</a>
+   <a href="#jadwal" onclick="closeMenu()">JADWAL SALAT</a>
+   <a href="#kegiatan" onclick="closeMenu()">AGENDA</a>
    <a href="#berita" onclick="closeMenu()">BERITA</a>
    <a href="#galeri" onclick="closeMenu()">GALERI</a>
    <a href="#pengurus" onclick="closeMenu()">PENGURUS</a>
@@ -219,6 +248,7 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
 </header>
 
 <main>
+
 <section class="hero" id="home">
  <div class="hero-content">
   <div class="eyebrow">MASJID JAMIK AL-MUNAWWARAH</div>
@@ -226,6 +256,24 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
   <p>Selamat datang di website resmi Masjid Jamik Al-Munawwarah Meulayo. Mari bersama memakmurkan masjid, mempererat ukhuwah dan membangun generasi yang beriman.</p>
   <a class="btn" href="#profil">Kenali Masjid Kami</a>
   <a class="btn btn-outline" href="#donasi">Dukung Masjid</a>
+ </div>
+</section>
+
+<!-- JADWAL SALAT -->
+<section class="prayer-section" id="jadwal">
+ <div class="container">
+  <div class="section-head">
+   <small>WAKTU IBADAH</small>
+   <h2>Jadwal Salat</h2>
+   <p>Jadwal salat untuk wilayah Blang Bintang, Aceh Besar.</p>
+  </div>
+  <div class="prayer-box">
+   <iframe src="https://sihat.kemenag.go.id/widget/jadwal?wilayah=110623"
+    title="Jadwal Salat — SIHAT Kementerian Agama RI"
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <p class="prayer-note">Sumber jadwal: SIHAT Kementerian Agama Republik Indonesia.</p>
  </div>
 </section>
 
@@ -258,15 +306,16 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  </div>
 </section>
 
+<!-- AGENDA DAN KEGIATAN -->
 <section id="kegiatan">
  <div class="container">
   <div class="section-head">
-   <small>PROGRAM MASJID</small>
-   <h2>Kegiatan Masjid</h2>
-   <p>Informasi kegiatan dan program Masjid Meulayo.</p>
+   <small>AGENDA DAN PROGRAM MASJID</small>
+   <h2>Agenda & Kegiatan Masjid</h2>
+   <p>Informasi jadwal kegiatan, pengajian dan program Masjid Meulayo.</p>
   </div>
   <div class="cards" id="activityList">
-   <p class="news-empty">Memuat kegiatan masjid...</p>
+   <p class="news-empty">Memuat agenda kegiatan masjid...</p>
   </div>
  </div>
 </section>
@@ -329,12 +378,7 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
   <div class="table-wrap">
    <table>
     <thead>
-     <tr>
-      <th>Tanggal</th>
-      <th>Keterangan</th>
-      <th>Jenis</th>
-      <th>Jumlah</th>
-     </tr>
+     <tr><th>Tanggal</th><th>Keterangan</th><th>Jenis</th><th>Jumlah</th></tr>
     </thead>
     <tbody id="financeRows">
      <tr><td colspan="4">Belum ada transaksi yang diterbitkan.</td></tr>
@@ -388,6 +432,7 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
   </div>
  </div>
 </section>
+
 </main>
 
 <footer>
@@ -438,18 +483,25 @@ async function loadActivities(){
   const data=await getJSON("./data/kegiatan.json");
   const items=Array.isArray(data)?data.filter(x=>x && (x.published===true || x.published==="true")):[];
   if(!items.length){
-   list.innerHTML='<p class="news-empty">Belum ada kegiatan yang diterbitkan.</p>';
+   list.innerHTML='<p class="news-empty">Belum ada agenda kegiatan yang diterbitkan.</p>';
    return;
   }
+
+  items.sort((a,b)=>{
+   const dateA=String(a.date||"9999-99-99");
+   const dateB=String(b.date||"9999-99-99");
+   return dateA.localeCompare(dateB);
+  });
+
   list.innerHTML=items.map(item=>
    '<article class="card">'+
     (item.image?'<img src="'+escapeHTML(imageURL(item.image))+'" alt="Foto kegiatan">':'')+
-    '<div class="card-body"><small>KEGIATAN MASJID</small>'+
+    '<div class="card-body"><small>AGENDA & KEGIATAN MASJID</small>'+
     '<h3>'+escapeHTML(item.title||"Kegiatan Masjid")+'</h3>'+
     '<p>'+escapeHTML(item.description||"")+'</p>'+
-    '<p>'+escapeHTML(item.date||"")+
-    (item.time?" · "+escapeHTML(item.time):"")+'</p>'+
-    (item.location?'<p>Lokasi: '+escapeHTML(item.location)+'</p>':'')+
+    (item.date?'<p>📅 Tanggal: '+escapeHTML(item.date)+'</p>':'')+
+    (item.time?'<p>🕒 Waktu: '+escapeHTML(item.time)+'</p>':'')+
+    (item.location?'<p>📍 Tempat: '+escapeHTML(item.location)+'</p>':'')+
     '</div></article>'
   ).join("");
  }catch(error){
@@ -516,7 +568,7 @@ async function loadOrganization(){
  const chart=document.getElementById("orgChart");
  try{
   const data=await getJSON("./data/pengurus.json");
-  const items=Array.isArray(data)?data.filter(x=>x && x.published===true && x.name && x.name.trim()):[];
+  const items=Array.isArray(data)?data.filter(x=>x && (x.published===true || x.published==="true") && x.name && x.name.trim()):[];
   if(!items.length){
    chart.innerHTML='<p class="news-empty">Data pengurus belum diterbitkan. Silakan lengkapi melalui Pages CMS.</p>';
    return;
@@ -570,12 +622,12 @@ async function loadFinance(){
   status.textContent="Data transaksi tersedia";
   note.textContent="Berikut transaksi keuangan yang telah diterbitkan oleh pengurus.";
   rows.innerHTML=items.map(item=>{
-   const type=String(item.type||item.jenis||"").toLowerCase();
+   const type=item.transaction_type||item.type||item.jenis||"-";
    const amount=item.amount??item.jumlah??item.nominal;
    return '<tr>'+
     '<td>'+escapeHTML(item.date||"-")+'</td>'+
     '<td>'+escapeHTML(item.description||item.keterangan||"-")+'</td>'+
-    '<td>'+escapeHTML(item.type||item.jenis||"-")+'</td>'+
+    '<td>'+escapeHTML(type)+'</td>'+
     '<td>'+rupiah(amount)+'</td>'+
     '</tr>';
   }).join("");
@@ -616,5 +668,6 @@ loadGallery();
 loadOrganization();
 loadFinance();
 </script>
+
 </body>
 </html>

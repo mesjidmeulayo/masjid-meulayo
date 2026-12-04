@@ -113,9 +113,108 @@ section{padding:70px 20px}
  background:#fff;border-radius:9px;color:var(--muted)
 }
 .news-date{display:block;margin-top:6px;color:#8a928c!important;font-weight:normal!important}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.gallery img{width:100%;height:210px;object-fit:cover;border-radius:7px}
-.gallery figcaption{font-size:13px;color:var(--muted);padding:5px}
+
+/* GALERI MASJID */
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:22px;
+}
+.gallery-card{
+ background:white;
+ border-radius:10px;
+ overflow:hidden;
+ box-shadow:0 5px 20px #0000000c;
+ border:1px solid #e9ece7;
+}
+.gallery-card-body{padding:17px}
+.gallery-card h3{
+ color:var(--green);
+ font-family:Georgia,serif;
+ font-size:20px;
+ margin-bottom:5px
+}
+.gallery-date{
+ color:#98732f;
+ font-size:12px;
+ font-weight:bold;
+ margin-bottom:10px
+}
+.gallery-description{
+ color:var(--muted);
+ font-size:14px;
+ white-space:pre-line;
+ line-height:1.7
+}
+.gallery-photos{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:5px;
+}
+.gallery-photo{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ display:block;
+ cursor:zoom-in;
+ background:#eee;
+ transition:opacity .2s;
+}
+.gallery-photo:hover{opacity:.85}
+.gallery-photos img:first-child:nth-last-child(1){
+ grid-column:1/-1;
+ height:260px
+}
+.gallery-photos img:first-child:nth-last-child(n+3){
+ height:170px
+}
+.gallery-empty{
+ grid-column:1/-1;
+ text-align:center;
+ padding:25px;
+ background:white;
+ border-radius:9px;
+ color:var(--muted)
+}
+
+/* PEMBESAR FOTO GALERI */
+.lightbox{
+ display:none;
+ position:fixed;
+ z-index:1000;
+ inset:0;
+ background:#000e;
+ padding:25px;
+ align-items:center;
+ justify-content:center
+}
+.lightbox.open{display:flex}
+.lightbox img{
+ max-width:95%;
+ max-height:85vh;
+ object-fit:contain;
+ border-radius:7px
+}
+.lightbox-close{
+ position:absolute;
+ top:15px;
+ right:20px;
+ border:0;
+ background:transparent;
+ color:white;
+ font-size:38px;
+ cursor:pointer;
+ line-height:1
+}
+.lightbox-caption{
+ position:absolute;
+ bottom:12px;
+ left:15px;
+ right:15px;
+ color:white;
+ text-align:center;
+ font-size:14px
+}
 
 /* JADWAL SALAT MANDIRI */
 .prayer-section{background:var(--cream)}
@@ -268,8 +367,10 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  .hero-content{padding:65px 22px}
  .about-grid,.contact-grid{grid-template-columns:1fr}
  .cards,.info-grid{grid-template-columns:1fr}
- .gallery{grid-template-columns:repeat(2,1fr)}
- .gallery img{height:145px}
+ .gallery{grid-template-columns:1fr}
+ .gallery-photo{height:170px}
+ .gallery-photos img:first-child:nth-last-child(1){height:230px}
+ .gallery-photos img:first-child:nth-last-child(n+3){height:145px}
  section{padding:52px 18px}
  .section-head h2{font-size:28px}
  .prayer-box{padding:14px}
@@ -277,6 +378,8 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  .prayer-item:last-child{grid-column:1/-1}
  .prayer-item strong{font-size:22px}
  .countdown{font-size:24px!important}
+ .lightbox{padding:12px}
+ .lightbox img{max-width:100%;max-height:80vh}
 }
 </style>
 </head>
@@ -420,6 +523,7 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
  </div>
 </section>
 
+<!-- GALERI MASJID -->
 <section id="galeri">
  <div class="container">
   <div class="section-head">
@@ -428,7 +532,7 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
    <p>Dokumentasi kegiatan dan lingkungan masjid.</p>
   </div>
   <div class="gallery" id="galleryList">
-   <p class="news-empty">Memuat galeri...</p>
+   <p class="gallery-empty">Memuat galeri...</p>
   </div>
  </div>
 </section>
@@ -520,6 +624,13 @@ footer small{display:block;margin-top:10px;color:#aebdb3}
 </section>
 
 </main>
+
+<!-- PEMBESAR FOTO GALERI -->
+<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="Foto galeri">
+ <button class="lightbox-close" type="button" onclick="closeGalleryLightbox()" aria-label="Tutup foto">×</button>
+ <img id="lightboxImage" src="" alt="Foto galeri masjid">
+ <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
 
 <footer>
  <strong>MASJID JAMIK AL-MUNAWWARAH MEULAYO</strong>
@@ -901,25 +1012,113 @@ function searchNews(){
  });
 }
 
-/* GALERI */
+/* GALERI MASJID - MENDUKUNG BANYAK FOTO */
+function formatGalleryDate(value){
+ if(!value) return "";
+ const parts=String(value).split("-");
+ if(parts.length!==3) return String(value);
+ const date=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
+ if(Number.isNaN(date.getTime())) return String(value);
+ return new Intl.DateTimeFormat("id-ID",{
+  day:"numeric",month:"long",year:"numeric"
+ }).format(date);
+}
+
+function openGalleryLightbox(src,title){
+ const lightbox=document.getElementById("galleryLightbox");
+ const image=document.getElementById("lightboxImage");
+ const caption=document.getElementById("lightboxCaption");
+ image.src=src;
+ image.alt=title||"Foto galeri masjid";
+ caption.textContent=title||"Dokumentasi Masjid";
+ lightbox.classList.add("open");
+ document.body.style.overflow="hidden";
+}
+
+function closeGalleryLightbox(){
+ const lightbox=document.getElementById("galleryLightbox");
+ const image=document.getElementById("lightboxImage");
+ lightbox.classList.remove("open");
+ image.src="";
+ document.body.style.overflow="";
+}
+
 async function loadGallery(){
  const list=document.getElementById("galleryList");
+
  try{
   const data=await getJSON("./data/galeri.json");
-  const items=Array.isArray(data)?data.filter(x=>x && (x.published===true || x.published==="true")):[];
+
+  const items=Array.isArray(data)
+   ?data.filter(x=>x && (x.published===true || x.published==="true"))
+   :[];
+
   if(!items.length){
-   list.innerHTML='<p class="news-empty">Belum ada foto galeri yang diterbitkan.</p>';
+   list.innerHTML='<p class="gallery-empty">Belum ada foto galeri yang diterbitkan.</p>';
    return;
   }
-  list.innerHTML=items.map(item=>
-   '<figure><img src="'+escapeHTML(imageURL(item.image))+'" alt="'+escapeHTML(item.title||"Galeri Masjid")+'">'+
-   '<figcaption>'+escapeHTML(item.title||"Dokumentasi Masjid")+'</figcaption></figure>'
-  ).join("");
+
+  items.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+
+  list.innerHTML=items.map((item,index)=>{
+   const photos=[
+    ...(item.image?[item.image]:[]),
+    ...(Array.isArray(item.images)?item.images:[])
+   ].filter((photo,i,arr)=>photo && arr.indexOf(photo)===i);
+
+   const title=item.title||"Dokumentasi Masjid";
+   const safeTitle=escapeHTML(title);
+
+   const photoHTML=photos.length
+    ?'<div class="gallery-photos">'+photos.map((photo,photoIndex)=>{
+      const url=imageURL(photo);
+      return '<img class="gallery-photo" '+
+       'src="'+escapeHTML(url)+'" '+
+       'alt="'+safeTitle+' - Foto '+(photoIndex+1)+'" '+
+       'loading="lazy" '+
+       'data-gallery-src="'+escapeHTML(url)+'" '+
+       'data-gallery-title="'+safeTitle+'">';
+     }).join("")+'</div>'
+    :'<div class="gallery-empty">Foto belum tersedia.</div>';
+
+   return '<article class="gallery-card" data-gallery-card="'+index+'">'+
+    photoHTML+
+    '<div class="gallery-card-body">'+
+     '<h3>'+safeTitle+'</h3>'+
+     (item.date?'<p class="gallery-date">📅 '+escapeHTML(formatGalleryDate(item.date))+'</p>':'')+
+     (item.description?'<p class="gallery-description">'+escapeHTML(item.description)+'</p>':'')+
+    '</div>'+
+   '</article>';
+  }).join("");
+
  }catch(error){
   console.error("Galeri:",error);
-  list.innerHTML='<p class="news-empty">Galeri belum dapat dimuat. Periksa data/galeri.json.</p>';
+  list.innerHTML='<p class="gallery-empty">Galeri belum dapat dimuat. Periksa data/galeri.json.</p>';
  }
 }
+
+/* KLIK FOTO UNTUK MEMPERBESAR */
+document.getElementById("galleryList").addEventListener("click",function(event){
+ const photo=event.target.closest(".gallery-photo");
+ if(!photo) return;
+
+ openGalleryLightbox(
+  photo.dataset.gallerySrc,
+  photo.dataset.galleryTitle
+ );
+});
+
+document.getElementById("galleryLightbox").addEventListener("click",function(event){
+ if(event.target===this){
+  closeGalleryLightbox();
+ }
+});
+
+document.addEventListener("keydown",function(event){
+ if(event.key==="Escape"){
+  closeGalleryLightbox();
+ }
+});
 
 /* STRUKTUR PENGURUS */
 async function loadOrganization(){
@@ -1034,7 +1233,7 @@ loadFinance();
 if(prayerTimer) clearInterval(prayerTimer);
 prayerTimer=setInterval(updatePrayerCountdown,1000);
 
-/* Perbarui data secara berkala */
+/* Perbarui data jadwal salat secara berkala */
 setInterval(()=>{
  loadPrayerTimes();
 },30*60*1000);

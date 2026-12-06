@@ -137,6 +137,14 @@ main{flex:1;padding:24px 16px 68px}
 .lightbox-close{position:absolute;top:12px;right:18px;border:0;background:transparent;color:#fff;font-size:34px;cursor:pointer}
 .lightbox-caption{position:absolute;bottom:10px;left:12px;right:12px;color:#fff;text-align:center;font-size:13px}
 
+.finance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.finance-card{background:white;padding:14px 16px;border-radius:9px;box-shadow:var(--shadow);border-top:3px solid var(--green)}
+.finance-card.in{border-top-color:var(--green2)}
+.finance-card.out{border-top-color:#b44332}
+.finance-card.bal{border-top-color:var(--gold)}
+.finance-card small{display:block;color:var(--muted);font-size:11.5px;font-weight:bold}
+.finance-card strong{display:block;margin-top:4px;font-size:17px;color:var(--green)}
+.finance-card.out strong{color:#9e3324}
 .finance-summary{padding:14px 16px;background:white;border-radius:9px;border-left:4px solid var(--gold);margin-bottom:14px;box-shadow:var(--shadow);font-size:13px}
 .status{display:inline-block;padding:3px 9px;border-radius:20px;background:#f3ead4;color:#76591d;font-size:11px;font-weight:bold}
 .table-wrap{overflow-x:auto;background:white;border-radius:9px;box-shadow:var(--shadow)}
@@ -176,7 +184,7 @@ footer small{display:block;margin-top:4px;color:#aebdb3;font-size:11px}
 .donation-options{grid-template-columns:1fr}
 }
 @media(max-width:680px){
-.about-box,.contact-grid,.cards,.mini-grid,.gallery{grid-template-columns:1fr}
+.about-box,.contact-grid,.cards,.mini-grid,.gallery,.finance-grid{grid-template-columns:1fr}
 .about-img{height:185px}
 .prayer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .prayer-item:last-child{grid-column:1/-1}
@@ -311,7 +319,12 @@ footer small{display:block;margin-top:4px;color:#aebdb3;font-size:11px}
 </section>
 
 <section class="panel" id="keuangan">
-<div class="head"><small>TRANSPARANSI</small><h2>Laporan Keuangan</h2><p>Rekap pemasukan dan pengeluaran dana masjid.</p></div>
+<div class="head"><small>TRANSPARANSI</small><h2>Laporan Keuangan</h2><p>Rekap pemasukan, pengeluaran, dan sisa dana masjid.</p></div>
+<div class="finance-grid">
+<div class="finance-card in"><small>PEMASUKAN</small><strong id="financeIn">Rp 0</strong></div>
+<div class="finance-card out"><small>PENGELUARAN</small><strong id="financeOut">Rp 0</strong></div>
+<div class="finance-card bal"><small>SISA / SALDO</small><strong id="financeBalance">Rp 0</strong></div>
+</div>
 <div class="finance-summary">
 <strong>Status:</strong> <span class="status" id="financeStatus">Menunggu Rekap Bendahara</span>
 <p id="financeNote" style="margin-top:6px;color:var(--muted)">Data akan tampil setelah diterbitkan bendahara.</p>
@@ -595,8 +608,16 @@ document.getElementById("galleryLightbox").addEventListener("click",e=>{if(e.tar
 document.addEventListener("click",e=>{const nav=document.getElementById("tabNav"),btn=document.getElementById("menuToggle");if(nav?.classList.contains("open")&&!nav.contains(e.target)&&!btn?.contains(e.target))setNav(false)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLightbox();setNav(false)}});
 
+function setFinanceTotals(inc=0,out=0){
+ const bal=inc-out;
+ const elIn=document.getElementById("financeIn"),elOut=document.getElementById("financeOut"),elBal=document.getElementById("financeBalance");
+ if(elIn)elIn.textContent=rupiah(inc);
+ if(elOut)elOut.textContent=rupiah(out);
+ if(elBal)elBal.textContent=rupiah(bal);
+}
 async function loadFinance(){
  const rows=document.getElementById("financeRows"),st=document.getElementById("financeStatus"),note=document.getElementById("financeNote");
+ setFinanceTotals(0,0);
  try{
   let raw;
   try{
@@ -605,12 +626,20 @@ async function loadFinance(){
    raw=await getJSON("./keuangan.json");
   }
   const items=publishedOnly(raw).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
-  if(!items.length){st.textContent="Menunggu Rekap Bendahara";rows.innerHTML='<tr><td colspan="4">Belum ada transaksi yang diterbitkan.</td></tr>';return}
-  st.textContent="Diterbitkan";note.textContent="Rekap transaksi keuangan masjid.";
+  if(!items.length){st.textContent="Menunggu Rekap Bendahara";note.textContent="Data akan tampil setelah diterbitkan bendahara.";rows.innerHTML='<tr><td colspan="4">Belum ada transaksi yang diterbitkan.</td></tr>';return}
+  let totalIn=0,totalOut=0;
   rows.innerHTML=items.map(x=>{
+   const jenisRaw=String(x.transaction_type||x.type||x.jenis||"-");
+   const jenisLow=jenisRaw.toLowerCase();
    const amt=Number(String(x.amount??x.jumlah??x.nominal??"").replace(/[^\d.-]/g,""));
-   return '<tr><td>'+escapeHTML(x.date||"-")+'</td><td>'+escapeHTML(x.description||x.keterangan||"-")+'</td><td>'+escapeHTML(x.transaction_type||x.type||x.jenis||"-")+'</td><td>'+rupiah(amt)+'</td></tr>';
+   const validAmt=Number.isFinite(amt)?amt:0;
+   if(jenisLow.includes("keluar")||jenisLow.includes("pengeluaran"))totalOut+=validAmt;
+   else if(jenisLow.includes("masuk")||jenisLow.includes("pemasukan"))totalIn+=validAmt;
+   return '<tr><td>'+escapeHTML(x.date||"-")+'</td><td>'+escapeHTML(x.description||x.keterangan||"-")+'</td><td>'+escapeHTML(jenisRaw)+'</td><td>'+rupiah(amt)+'</td></tr>';
   }).join("");
+  setFinanceTotals(totalIn,totalOut);
+  st.textContent="Diterbitkan";
+  note.textContent="Rekap transaksi keuangan masjid.";
  }catch{st.textContent="Gagal memuat";rows.innerHTML='<tr><td colspan="4">Periksa data/keuangan.json.</td></tr>'}
 }
 function sendMessage(e){

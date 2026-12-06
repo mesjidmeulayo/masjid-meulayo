@@ -1,16 +1,16 @@
 [
   {
-    "date": "2026-12-03",
-    "transaction_type": "pemasukan",
-    "description": "beli bola lampu dan bayar listrik",
-    "amount": 200000,
+    "date": "2026-12-01",
+    "transaction_type": "saldo awal",
+    "description": "Saldo awal kas masjid",
+    "amount": 5000000,
     "published": true
   },
   {
-    "date": "2026-12-06",
-    "transaction_type": "hamba allah ",
-    "description": "sedkah infak",
-    "amount": 200000,
+    "date": "2026-12-03",
+    "transaction_type": "pemasukan",
+    "description": "beli bola lampu dan bayar listrik",
+    "amount": 2000000,
     "published": true
   }
 ]

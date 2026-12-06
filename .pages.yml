@@ -1,4 +1,3 @@
-
 media:
   input: uploads
   output: /masjid-meulayo/uploads
@@ -145,6 +144,26 @@ content:
 
       - name: published
         label: Tampilkan di Website
+        type: boolean
+
+  - name: donasi
+    label: Infak dan Wakaf
+    type: file
+    path: data/donasi.json
+    list: true
+    fields:
+      - name: donor_name
+        label: Nama Donatur / Wakif
+        type: string
+        required: true
+
+      - name: amount
+        label: Jumlah Rupiah
+        type: number
+        required: true
+
+      - name: published
+        label: Tampilkan kepada Jamaah
         type: boolean
 
 settings:

@@ -43,6 +43,29 @@ main{flex:1;padding:24px 16px 68px}
 .btn{display:inline-block;padding:9px 16px;border-radius:7px;font-weight:bold;font-size:13px;margin:14px 8px 0 0;background:var(--gold);color:#183526;border:0;cursor:pointer}
 .btn-outline{border:1px solid #fff;color:#fff;background:transparent}
 
+/* Masjid Card di Beranda */
+.home-card-wrap{max-width:540px;margin:20px auto 0}
+.masjid-card{background:linear-gradient(160deg,#083d2c,#05281d);color:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 24px #00000024;border:1px solid #d6b56d44}
+.masjid-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.masjid-badge{background:#ffffff14;border:1px solid #ffffff2b;color:#e9f1ec;font-size:11.5px;font-weight:bold;padding:4px 10px;border-radius:999px}
+.masjid-card h2{font-family:Georgia,serif;font-size:24px;letter-spacing:1px;color:#fff;margin-bottom:4px}
+.masjid-addr{font-size:13px;color:#d6e4dc;margin-bottom:16px}
+.masjid-id-box{border:1px dashed #d6b56d88;background:#ffffff0d;border-radius:12px;padding:14px;margin-bottom:16px}
+.masjid-id-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.masjid-id-top span{font-size:10.5px;letter-spacing:1.5px;color:#c9d8cf;font-weight:bold}
+.copy-id-btn{background:#24483a;color:#e8f0eb;border:1px solid #ffffff30;border-radius:7px;padding:4px 10px;font-size:11.5px;font-weight:bold;cursor:pointer}
+.copy-id-btn:hover{background:#2f5b49;color:var(--gold)}
+.masjid-id-num{font-family:Consolas,Monaco,monospace;font-size:clamp(16px,3.8vw,22px);font-weight:bold;letter-spacing:1.2px;color:#f4ebd2;word-break:break-all}
+.masjid-meta{margin-bottom:16px}
+.masjid-meta-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid #ffffff1a;font-size:13px}
+.masjid-meta-row:last-child{border-bottom:0}
+.masjid-meta-row span{color:#b8cbc0}
+.masjid-meta-row strong{color:#fff;text-align:right}
+.masjid-actions{display:flex;flex-direction:column;gap:10px}
+.btn-map{display:block;width:100%;text-align:center;padding:11px 16px;border-radius:10px;background:#e4be73;color:#182b22;font-weight:bold;font-size:13.5px}
+.btn-osm{display:block;width:100%;text-align:center;padding:10px 16px;border-radius:10px;background:#204235;color:#eef5f0;border:1px solid #ffffff2e;font-weight:bold;font-size:13px}
+.btn-donate-full{display:block;width:100%;text-align:center;padding:12px 16px;border-radius:10px;background:#e4be73;color:#182b22;font-weight:bold;font-size:14px;margin-top:14px;box-shadow:var(--shadow)}
+
 .head{text-align:center;margin-bottom:20px}
 .head small{color:#a27c32;font-weight:bold;letter-spacing:2px;font-size:11px}
 .head h2{color:var(--green);font-family:Georgia,serif;font-size:25px;margin:3px 0}
@@ -192,6 +215,40 @@ footer small{display:block;margin-top:4px;color:#aebdb3;font-size:11px}
 <a class="btn" href="#profil" onclick="openSection(event,'profil')">Profil Masjid</a>
 <a class="btn btn-outline" href="#jadwal" onclick="openSection(event,'jadwal')">Jadwal Salat</a>
 </div>
+</div>
+
+<div class="home-card-wrap">
+<div class="masjid-card">
+<div class="masjid-badges">
+<span class="masjid-badge">✦ Masjid Jami</span>
+<span class="masjid-badge">🏛 Berdiri 1975</span>
+<span class="masjid-badge">◈ Wakaf</span>
+</div>
+<h2>MEULAYO</h2>
+<p class="masjid-addr">Gampong Cot Geundreut, Kemukiman Meulayo, Kec. Blang Bintang</p>
+
+<div class="masjid-id-box">
+<div class="masjid-id-top">
+<span>MASJID CARD / ID MASJID</span>
+<button class="copy-id-btn" type="button" onclick="copyAcc('01.4.01.06.23.000002','ID Masjid')">Salin ID</button>
+</div>
+<div class="masjid-id-num">01.4.01.06.23.000002</div>
+</div>
+
+<div class="masjid-meta">
+<div class="masjid-meta-row"><span>Kecamatan</span><strong>Blang Bintang</strong></div>
+<div class="masjid-meta-row"><span>Kabupaten</span><strong>Kabupaten Aceh Besar</strong></div>
+<div class="masjid-meta-row"><span>Provinsi</span><strong>Aceh</strong></div>
+<div class="masjid-meta-row"><span>Telepon / Email</span><strong>- / Belum ada</strong></div>
+</div>
+
+<div class="masjid-actions">
+<a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=5.55,95.4167" target="_blank" rel="noopener noreferrer">➤ Petunjuk Arah</a>
+<a class="btn-osm" href="https://www.openstreetmap.org/?mlat=5.55&mlon=95.4167#map=16/5.5500/95.4167" target="_blank" rel="noopener noreferrer">• OpenStreetMap</a>
+</div>
+</div>
+
+<a class="btn-donate-full" href="#donasi" onclick="openSection(event,'donasi')">🤲 Donasi Sekarang</a>
 </div>
 </section>
 
@@ -392,7 +449,7 @@ async function shareWebsite(){
  try{await navigator.clipboard.writeText(data.url);alert("Tautan disalin.")}catch{window.prompt("Salin tautan:",data.url)}
 }
 async function copyAcc(acc,label){
- try{await navigator.clipboard.writeText(acc);alert("No. rekening "+label+" disalin: "+acc)}catch{window.prompt("Salin no. rekening:",acc)}
+ try{await navigator.clipboard.writeText(acc);alert(label+" disalin: "+acc)}catch{window.prompt("Salin "+label+":",acc)}
 }
 function waConfirm(type){
  const msg="Assalamu'alaikum, saya ingin mengonfirmasi transfer untuk "+type+" Masjid Jamik Al-Munawwarah Meulayo.";

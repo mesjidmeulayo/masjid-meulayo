@@ -5,5 +5,12 @@
     "description": "beli bola lampu dan bayar listrik",
     "amount": 200000,
     "published": true
+  },
+  {
+    "date": "2026-12-06",
+    "transaction_type": "hamba allah ",
+    "description": "sedkah infak",
+    "amount": 200000,
+    "published": true
   }
 ]

@@ -9,8 +9,15 @@
   {
     "date": "2026-12-03",
     "transaction_type": "pemasukan",
-    "description": "beli bola lampu dan bayar listrik",
+    "description": "Kotak amal Jumat",
     "amount": 2000000,
+    "published": true
+  },
+  {
+    "date": "2026-12-04",
+    "transaction_type": "pengeluaran",
+    "description": "Beli bola lampu dan bayar listrik",
+    "amount": 500000,
     "published": true
   }
 ]

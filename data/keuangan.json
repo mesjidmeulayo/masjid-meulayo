@@ -2,8 +2,8 @@
   {
     "date": "2026-12-03",
     "transaction_type": "pemasukan",
-    "description": "ujicoba web",
+    "description": "beli bola lampu dan bayar listrik",
     "amount": 2000000,
-    "published": false
+    "published": true
   }
 ]

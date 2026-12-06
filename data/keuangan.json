@@ -4,7 +4,7 @@
     "transaction_type": "saldo awal",
     "description": "Saldo awal kas masjid",
     "amount": 5000000,
-    "published": true
+    "published": false
   },
   {
     "date": "2026-12-03",

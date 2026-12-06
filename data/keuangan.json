@@ -1,19 +1,5 @@
 [
   {
-    "date": "2026-12-01",
-    "transaction_type": "saldo awal",
-    "description": "Saldo awal kas masjid",
-    "amount": 5000000,
-    "published": false
-  },
-  {
-    "date": "2026-12-03",
-    "transaction_type": "pemasukan",
-    "description": "Kotak amal Jumat",
-    "amount": 2000000,
-    "published": true
-  },
-  {
     "date": "2026-12-04",
     "transaction_type": "pengeluaran",
     "description": "Beli bola lampu dan bayar listrik",

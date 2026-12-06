@@ -4,6 +4,6 @@
     "transaction_type": "pengeluaran",
     "description": "Beli bola lampu dan bayar listrik",
     "amount": 500000,
-    "published": true
+    "published": false
   }
 ]

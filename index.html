@@ -598,10 +598,19 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLightbox();set
 async function loadFinance(){
  const rows=document.getElementById("financeRows"),st=document.getElementById("financeStatus"),note=document.getElementById("financeNote");
  try{
-  const items=publishedOnly(await getJSON("./data/keuangan.json")).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+  let raw;
+  try{
+   raw=await getJSON("./data/keuangan.json");
+  }catch{
+   raw=await getJSON("./keuangan.json");
+  }
+  const items=publishedOnly(raw).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
   if(!items.length){st.textContent="Menunggu Rekap Bendahara";rows.innerHTML='<tr><td colspan="4">Belum ada transaksi yang diterbitkan.</td></tr>';return}
   st.textContent="Diterbitkan";note.textContent="Rekap transaksi keuangan masjid.";
-  rows.innerHTML=items.map(x=>'<tr><td>'+escapeHTML(x.date||"-")+'</td><td>'+escapeHTML(x.description||x.keterangan||"-")+'</td><td>'+escapeHTML(x.transaction_type||x.type||x.jenis||"-")+'</td><td>'+rupiah(x.amount??x.jumlah??x.nominal)+'</td></tr>').join("");
+  rows.innerHTML=items.map(x=>{
+   const amt=Number(String(x.amount??x.jumlah??x.nominal??"").replace(/[^\d.-]/g,""));
+   return '<tr><td>'+escapeHTML(x.date||"-")+'</td><td>'+escapeHTML(x.description||x.keterangan||"-")+'</td><td>'+escapeHTML(x.transaction_type||x.type||x.jenis||"-")+'</td><td>'+rupiah(amt)+'</td></tr>';
+  }).join("");
  }catch{st.textContent="Gagal memuat";rows.innerHTML='<tr><td colspan="4">Periksa data/keuangan.json.</td></tr>'}
 }
 function sendMessage(e){

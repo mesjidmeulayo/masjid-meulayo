@@ -191,7 +191,7 @@ th{background:var(--green);color:#fff}
 footer{background:#04271d;color:#dce8df;padding:16px;text-align:center;font-size:12.5px}
 footer strong{color:var(--gold)}
 footer small{display:block;margin-top:4px;color:#aebdb3;font-size:11px}
-.share-btn{position:fixed;right:14px;bottom:14px;background:var(--green);color:#fff;padding:9px 14px;border:1px solid var(--gold);border-radius:30px;box-shadow:0 4px 12px #0003;z-index:99;font-weight:bold;font-size:12.5px;cursor:pointer}
+.share-btn{position:fixed;right:14px;bottom:14px;background:var(--green);color:#fff;padding:9px 14px;border:1px solid var(--gold);border-radius:30px;box-shadow:0 4px 12px #0003;z-index:99;font-weight:bold}
 
 @media(max-width:900px){
 .menu-btn{display:inline-block}
@@ -272,7 +272,7 @@ footer small{display:block;margin-top:4px;color:#aebdb3;font-size:11px}
 
 <section class="panel" id="profil">
 <div class="about-box">
-<img class="about-img" src="1000230576.webp" alt="Masjid Jamik Al-Munawwarah Meulayo" loading="lazy">
+<img class="about-img" src="masjid-depan-senja.webp" alt="Masjid Jamik Al-Munawwarah Meulayo saat senja" loading="lazy">
 <div>
 <div class="eyebrow">TENTANG KAMI</div>
 <h3>Masjid Jamik Al-Munawwarah Meulayo</h3>
@@ -484,7 +484,7 @@ function rupiah(v){
 }
 function publishedOnly(data){
  const arr=Array.isArray(data)?data:(data&&Array.isArray(data.items)?data.items:[]);
- return arr.filter(x=>x&&(x.published===true||x.published==="true"));
+ return arr.filter(x=>x&&(x.published===true||x.published===true||x.published==="true"));
 }
 async function getJSON(path){
  const res=await fetch(path+"?update="+Date.now(),{cache:"no-store"});
@@ -576,38 +576,15 @@ async function loadActivities(){
  try{
   const items=publishedOnly(await getJSON("./data/kegiatan.json")).sort((a,b)=>String(a.date||"9999").localeCompare(String(b.date||"9999")));
   if(!items.length){el.innerHTML='<p class="empty">Belum ada agenda.</p>';return}
-  el.innerHTML=items.map(x=>'<article class="card">'+(x.image?'<img src="'+escapeHTML(imageURL(x.image))+'" alt="" loading="lazy">':'')+'<div class="card-body"><small>AGENDA</small><h3>'+escapeHTML(x.title||"Kegiatan")+'</h3><p>'+escapeHTML(x.description||"")+'</p>'+(x.date?'<p>📅 '+escapeHTML(x.date)+'</p>':'')+(x.time?'<p>🕒 '+escapeHTML(x.time)+'</p>':'')+(x.location?'<p>📍 '+escapeHTML(x.location)+'</p>':'')+'</div></article>').join("");
+  el.innerHTML=items.map(x=>'<article class="card">'+(x.image?'<img src="'+escapeHTML(imageURL(x.image))+'" alt="" loading="lazy">':'')+'<div class="card-body"><small>AGENDA</small><h3>'+escapeHTML(x.title||"Kegiatan")+'</h3><span class="news-date">'+escapeHTML(x.date||"")+'</span><p>'+escapeHTML(x.description||"")+'</p></div></article>').join("");
  }catch{el.innerHTML='<p class="empty">Periksa data/kegiatan.json.</p>'}
-}
-function safeHTML(v){
- const tpl=document.createElement("template");
- tpl.innerHTML=String(v||"");
- const ok=["P","BR","STRONG","B","EM","I","UL","OL","LI","H2","H3","H4","BLOCKQUOTE","A"];
- (function clean(node){
-  [...node.childNodes].forEach(ch=>{
-   if(ch.nodeType===1){
-    if(!ok.includes(ch.tagName)){ch.replaceWith(document.createTextNode(ch.textContent||""));return}
-    [...ch.attributes].forEach(at=>{
-     if(ch.tagName==="A"&&at.name==="href"){if(!/^https?:\/\//i.test(ch.getAttribute("href")||""))ch.removeAttribute("href")}
-     else ch.removeAttribute(at.name);
-    });
-    if(ch.tagName==="A"){ch.setAttribute("target","_blank");ch.setAttribute("rel","noopener noreferrer nofollow")}
-    clean(ch);
-   }else if(ch.nodeType!==3)ch.remove();
-  });
- })(tpl.content);
- return tpl.innerHTML;
 }
 async function loadNews(){
  const el=document.getElementById("newsList");
  try{
   const items=publishedOnly(await getJSON("./data/berita.json")).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
   if(!items.length){el.innerHTML='<p class="empty">Belum ada kisah.</p>';return}
-  el.innerHTML=items.map(x=>{
-   const body=safeHTML(x.body||""),hikmah=safeHTML(x.hikmah||""),full=body||'<p>'+escapeHTML(x.excerpt||"")+'</p>';
-   const hay=[x.category,x.title,x.date,x.excerpt,body,hikmah,x.source].join(" ").toLowerCase();
-   return '<article class="card" data-search="'+escapeHTML(hay)+'">'+(x.image?'<img src="'+escapeHTML(imageURL(x.image))+'" alt="" loading="lazy">':'')+'<div class="card-body"><small>'+escapeHTML(x.category||"KISAH ISLAMI")+'</small><h3>'+escapeHTML(x.title||"Kisah")+'</h3>'+(x.date?'<small class="news-date">'+escapeHTML(x.date)+'</small>':'')+'<p>'+escapeHTML(x.excerpt||"")+'</p><details><summary>Baca Selengkapnya</summary><div class="article-content">'+full+'</div>'+(hikmah?'<div class="article-hikmah"><strong>Hikmah:</strong><div class="article-content">'+hikmah+'</div></div>':'')+(x.source?'<div class="article-source">Sumber: '+escapeHTML(x.source)+'</div>':'')+'</details></div></article>';
-  }).join("");
+  el.innerHTML=items.map(x=>'<article class="card" data-search="'+escapeHTML([x.category,x.title,x.date,x.excerpt].join(" ").toLowerCase())+'">'+(x.image?'<img src="'+escapeHTML(imageURL(x.image))+'" alt="" loading="lazy">':'')+'<div class="card-body"><small>'+escapeHTML(x.category||"KISAH ISLAMI")+'</small><h3>'+escapeHTML(x.title||"")+'</h3><span class="news-date">'+escapeHTML(x.date||"")+'</span><p>'+escapeHTML(x.excerpt||"")+'</p></div></article>').join("");
   searchNews();
  }catch{el.innerHTML='<p class="empty">Periksa data/berita.json.</p>'}
 }
@@ -629,17 +606,13 @@ async function loadGallery(){
  try{
   const items=publishedOnly(await getJSON("./data/galeri.json")).sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
   if(!items.length){el.innerHTML='<p class="empty">Belum ada galeri.</p>';return}
-  el.innerHTML=items.map(x=>{
-   const photos=[...(x.image?[x.image]:[]),...(Array.isArray(x.images)?x.images:[])].filter((p,i,a)=>p&&a.indexOf(p)===i);
-   const title=escapeHTML(x.title||"Galeri");
-   return '<article class="gallery-card"><div class="gallery-photos">'+photos.map(p=>{const u=escapeHTML(imageURL(p));return '<img class="gallery-photo" src="'+u+'" alt="'+title+'" loading="lazy" data-src="'+u+'" data-cap="'+title+'">'}).join("")+'</div><div class="gallery-card-body"><h3>'+title+'</h3>'+(x.date?'<p class="gallery-date">'+escapeHTML(x.date)+'</p>':'')+(x.description?'<p class="gallery-description">'+escapeHTML(x.description)+'</p>':'')+'</div></article>';
-  }).join("");
+  el.innerHTML=items.map(x=>{const photos=[...(x.image?[x.image]:[]),...(Array.isArray(x.images)?x.images:[])].filter((p,i,a)=>p&&a.indexOf(p)===i);const title=escapeHTML(x.title||"Galeri");return '<article class="gallery-card"><div class="gallery-photos">'+photos.map(p=>{const u=escapeHTML(imageURL(p));return '<img class="gallery-photo" src="'+u+'" alt="'+title+'" loading="lazy" data-src="'+u+'" data-cap="'+title+'">'}).join("")+'</div><div class="gallery-card-body"><h3>'+title+'</h3><div class="gallery-date">'+escapeHTML(x.date||"")+'</div><p class="gallery-description">'+escapeHTML(x.description||"")+'</p></div></article>'}).join("");
  }catch{el.innerHTML='<p class="empty">Periksa data/galeri.json.</p>'}
 }
 document.getElementById("galleryList").addEventListener("click",e=>{const img=e.target.closest(".gallery-photo");if(img)openLightbox(img.dataset.src,img.dataset.cap)});
 document.getElementById("galleryLightbox").addEventListener("click",e=>{if(e.target===e.currentTarget)closeLightbox()});
 document.addEventListener("click",e=>{const nav=document.getElementById("tabNav"),btn=document.getElementById("menuToggle");if(nav?.classList.contains("open")&&!nav.contains(e.target)&&!btn?.contains(e.target))setNav(false)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeLightbox();setNav(false)}});
+document.addEventListener("keydown",e=>{if(e.key=== "Escape"){closeLightbox();setNav(false)}});
 
 function setFinanceTotals(opening=0,inc=0,out=0){
  const bal=opening+inc-out;
@@ -654,25 +627,11 @@ async function loadFinance(){
  setFinanceTotals(0,0,0);
  try{
   let raw;
-  try{
-   raw=await getJSON("./data/keuangan.json");
-  }catch{
-   raw=await getJSON("./keuangan.json");
-  }
+  try{raw=await getJSON("./data/keuangan.json")}catch{raw=await getJSON("./keuangan.json")}
   const items=publishedOnly(raw).sort((a,b)=>String(a.date||"").localeCompare(String(b.date||"")));
   if(!items.length){st.textContent="Menunggu Rekap Bendahara";note.textContent="Data akan tampil setelah diterbitkan bendahara.";rows.innerHTML='<tr><td colspan="4">Belum ada transaksi yang diterbitkan.</td></tr>';return}
   let opening=0,totalIn=0,totalOut=0;
-  rows.innerHTML=items.map(x=>{
-   const jenisRaw=String(x.transaction_type||x.type||x.jenis||"-");
-   const jenisLow=jenisRaw.toLowerCase();
-   const ketLow=String(x.description||x.keterangan||"").toLowerCase();
-   const amt=Number(String(x.amount??x.jumlah??x.nominal??"").replace(/[^\d.-]/g,""));
-   const validAmt=Number.isFinite(amt)?amt:0;
-   if(jenisLow.includes("saldo awal")||ketLow.startsWith("saldo awal"))opening+=validAmt;
-   else if(jenisLow.includes("keluar")||jenisLow.includes("pengeluaran"))totalOut+=validAmt;
-   else if(jenisLow.includes("masuk")||jenisLow.includes("pemasukan"))totalIn+=validAmt;
-   return '<tr><td>'+escapeHTML(x.date||"-")+'</td><td>'+escapeHTML(x.description||x.keterangan||"-")+'</td><td>'+escapeHTML(jenisRaw)+'</td><td>'+rupiah(amt)+'</td></tr>';
-  }).join("");
+  rows.innerHTML=items.map(x=>{const jenisRaw=String(x.transaction_type||x.type||x.jenis||"-");const jenisLow=jenisRaw.toLowerCase();const ketLow=String(x.description||x.keterangan||"").toLowerCase();const amt=Number(String(x.amount??x.jumlah??x.nominal??"").replace(/[^\d.-]/g,""));const validAmt=Number.isFinite(amt)?amt:0;if(jenisLow.includes("saldo awal")||ketLow.startsWith("saldo awal"))opening+=validAmt;else if(jenisLow.includes("keluar")||jenisLow.includes("pengeluaran"))totalOut+=validAmt;else if(jenisLow.includes("masuk")||jenisLow.includes("pemasukan"))totalIn+=validAmt;return '<tr><td>'+escapeHTML(x.date||"-")+'</td><td>'+escapeHTML(x.description||x.keterangan||"-")+'</td><td>'+escapeHTML(jenisRaw)+'</td><td>'+rupiah(amt)+'</td></tr>'}).join("");
   setFinanceTotals(opening,totalIn,totalOut);
   st.textContent="Diterbitkan";
   note.textContent="Rekap saldo awal, pemasukan, pengeluaran, dan sisa keuangan masjid.";
@@ -684,15 +643,8 @@ async function loadDonors(){
  try{
   const items=publishedOnly(await getJSON("./data/donasi.json"));
   if(!items.length){el.innerHTML='<p class="empty">Belum ada nama donatur atau wakif yang diterbitkan.</p>';return}
-  el.innerHTML=items.map(x=>{
-   const nama=escapeHTML(x.donor_name||x.name||x.nama||"Hamba Allah");
-   const amtNum=Number(String(x.amount??x.jumlah??x.nominal??"").replace(/[^\d.-]/g,""));
-   const nominal=Number.isFinite(amtNum)&&amtNum>0?rupiah(amtNum):"-";
-   return '<article class="donor-item"><strong class="donor-name">'+nama+'</strong><span class="donor-amount">'+nominal+'</span></article>';
-  }).join("");
- }catch{
-  el.innerHTML='<p class="empty">Belum ada data di data/donasi.json (bisa ditambahkan lewat Pages CMS).</p>';
- }
+  el.innerHTML=items.map(x=>{const nama=escapeHTML(x.donor_name||x.name||x.nama||"Hamba Allah");const amtNum=Number(String(x.amount??x.jumlah??x.nominal??"").replace(/[^\d.-]/g,""));const nominal=Number.isFinite(amtNum)&&amtNum>0?rupiah(amtNum):"-";return '<article class="donor-item"><strong class="donor-name">'+nama+'</strong><span class="donor-amount">'+nominal+'</span></article>'}).join("");
+ }catch{el.innerHTML='<p class="empty">Belum ada data di data/donasi.json (bisa ditambahkan lewat Pages CMS).</p>'}
 }
 function sendMessage(e){
  e.preventDefault();

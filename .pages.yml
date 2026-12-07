@@ -3,6 +3,34 @@ media:
   output: /masjid-meulayo/uploads
 
 content:
+  - name: pengumuman
+    label: Papan Pengumuman
+    type: file
+    path: data/pengumuman.json
+    list: true
+    fields:
+      - name: title
+        label: Judul Pengumuman
+        type: string
+        required: true
+
+      - name: date
+        label: Tanggal Pengumuman
+        type: date
+
+      - name: category
+        label: Kategori
+        type: string
+
+      - name: body
+        label: Isi Pengumuman
+        type: rich-text
+        required: true
+
+      - name: published
+        label: Tampilkan di Website
+        type: boolean
+
   - name: berita
     label: Kisah Islami
     type: file

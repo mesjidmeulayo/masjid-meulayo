@@ -77,6 +77,19 @@
     .section-heading { margin-bottom: 20px; }
     .section-heading h2 { margin: 0; font-size: 1.65rem; }
     .section-heading p { margin: 5px 0 0; color: var(--muted); }
+    .announcement-list { display: grid; gap: 14px; }
+    .announcement-card {
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+    .announcement-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 8px; color: var(--muted); font-size: .88rem; }
+    .announcement-category { color: var(--green); font-weight: 700; }
+    .announcement-card h3 { margin: 0 0 8px; font-size: 1.2rem; }
+    .announcement-body p { margin: 0 0 10px; }
+    .announcement-body p:last-child { margin-bottom: 0; }
+    .announcement-body ul, .announcement-body ol { margin: 8px 0; padding-left: 24px; }
     .empty-state {
       padding: 42px 24px;
       border: 1px dashed #bfd3c8;
@@ -111,6 +124,7 @@
       .main-nav a { padding: 8px 10px; font-size: .88rem; }
       main { width: min(100% - 28px, 1000px); }
       .welcome { margin-top: 24px; padding: 27px 22px; }
+      .announcement-card { padding: 18px; }
     }
   </style>
 </head>
@@ -137,10 +151,12 @@
         <h2 id="announcements-title">Papan Pengumuman</h2>
         <p>Informasi terbaru untuk jamaah dan masyarakat.</p>
       </div>
-      <div class="empty-state" role="status">
-        <div class="notice-icon" aria-hidden="true">▤</div>
-        <h3>Belum ada pengumuman</h3>
-        <p>Pengumuman baru akan ditampilkan di halaman ini.</p>
+      <div id="announcement-list" class="announcement-list" aria-live="polite">
+        <div class="empty-state" role="status">
+          <div class="notice-icon" aria-hidden="true">▤</div>
+          <h3>Memuat pengumuman…</h3>
+          <p>Mohon tunggu sebentar.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -148,6 +164,86 @@
   <footer>© <span id="year"></span> Masjid Meulayo</footer>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    const announcementList = document.getElementById('announcement-list');
+
+    function addRichText(parent, content) {
+      const template = document.createElement('template');
+      template.innerHTML = content || '';
+      template.content.querySelectorAll('script, style, iframe, object, embed, link, meta').forEach((node) => node.remove());
+      template.content.querySelectorAll('*').forEach((node) => {
+        [...node.attributes].forEach((attribute) => {
+          if (attribute.name.toLowerCase().startsWith('on') || (attribute.name === 'href' && /^\s*javascript:/i.test(attribute.value))) {
+            node.removeAttribute(attribute.name);
+          }
+        });
+      });
+      parent.append(template.content);
+    }
+
+    function showEmptyState(message) {
+      const state = document.createElement('div');
+      state.className = 'empty-state';
+      state.setAttribute('role', 'status');
+      const icon = document.createElement('div');
+      icon.className = 'notice-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '▤';
+      const title = document.createElement('h3');
+      title.textContent = message;
+      const description = document.createElement('p');
+      description.textContent = 'Pengumuman baru akan ditampilkan di halaman ini.';
+      state.append(icon, title, description);
+      announcementList.replaceChildren(state);
+    }
+
+    fetch('data/pengumuman.json')
+      .then((response) => {
+        if (!response.ok) throw new Error('Pengumuman tidak dapat dimuat.');
+        return response.json();
+      })
+      .then((items) => {
+        const publishedItems = Array.isArray(items)
+          ? items.filter((item) => item && item.published === true)
+          : [];
+
+        if (!publishedItems.length) {
+          showEmptyState('Belum ada pengumuman');
+          return;
+        }
+
+        publishedItems.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        const cards = publishedItems.map((item) => {
+          const card = document.createElement('article');
+          card.className = 'announcement-card';
+          const meta = document.createElement('div');
+          meta.className = 'announcement-meta';
+          if (item.date) {
+            const date = document.createElement('time');
+            date.dateTime = item.date;
+            const parsedDate = new Date(`${item.date}T00:00:00`);
+            date.textContent = Number.isNaN(parsedDate.getTime())
+              ? item.date
+              : new Intl.DateTimeFormat('id-ID', { dateStyle: 'long' }).format(parsedDate);
+            meta.append(date);
+          }
+          if (item.category) {
+            const category = document.createElement('span');
+            category.className = 'announcement-category';
+            category.textContent = item.category;
+            meta.append(category);
+          }
+          const title = document.createElement('h3');
+          title.textContent = item.title || 'Pengumuman';
+          const body = document.createElement('div');
+          body.className = 'announcement-body';
+          addRichText(body, item.body);
+          card.append(meta, title, body);
+          return card;
+        });
+        announcementList.replaceChildren(...cards);
+      })
+      .catch(() => showEmptyState('Pengumuman belum tersedia'));
   </script>
 </body>
 </html>

@@ -1,1 +1,153 @@
-test
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f5b46">
+  <title>Masjid Meulayo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #0f5b46;
+      --green-dark: #0a4033;
+      --mint: #eaf5ef;
+      --ink: #19332b;
+      --muted: #65756e;
+      --line: #e2ebe6;
+      --paper: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #f7faf8;
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    .site-header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      width: min(1100px, calc(100% - 40px));
+      min-height: 74px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      color: var(--green-dark);
+      font-size: 1.1rem;
+      font-weight: 750;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .main-nav { display: flex; align-items: center; gap: 8px; }
+    .main-nav a {
+      padding: 9px 13px;
+      border-radius: 9px;
+      color: var(--muted);
+      font-size: .94rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .main-nav a:hover, .main-nav a[aria-current="page"] {
+      background: var(--mint);
+      color: var(--green-dark);
+    }
+
+    main { width: min(1000px, calc(100% - 40px)); margin: 0 auto; }
+    .welcome {
+      margin: 40px 0 30px;
+      padding: 35px;
+      border-radius: 18px;
+      background: linear-gradient(120deg, var(--green-dark), var(--green));
+      color: #fff;
+    }
+    .welcome p { margin: 0 0 6px; color: #d7eee3; }
+    .welcome h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.4rem); line-height: 1.2; }
+    .welcome .intro { max-width: 620px; margin-top: 12px; color: #e8f4ed; }
+
+    .announcements { padding: 12px 0 60px; scroll-margin-top: 24px; }
+    .section-heading { margin-bottom: 20px; }
+    .section-heading h2 { margin: 0; font-size: 1.65rem; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); }
+    .empty-state {
+      padding: 42px 24px;
+      border: 1px dashed #bfd3c8;
+      border-radius: 16px;
+      background: var(--paper);
+      text-align: center;
+    }
+    .notice-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 13px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--mint);
+      color: var(--green);
+      font-size: 1.45rem;
+    }
+    .empty-state h3 { margin: 0 0 5px; font-size: 1.08rem; }
+    .empty-state p { margin: 0; color: var(--muted); }
+    footer {
+      padding: 22px 20px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 620px) {
+      .nav-wrap { width: min(100% - 28px, 1100px); min-height: auto; padding: 15px 0; align-items: flex-start; flex-direction: column; gap: 10px; }
+      .main-nav { width: 100%; gap: 3px; flex-wrap: wrap; }
+      .main-nav a { padding: 8px 10px; font-size: .88rem; }
+      main { width: min(100% - 28px, 1000px); }
+      .welcome { margin-top: 24px; padding: 27px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#beranda">Masjid Meulayo</a>
+      <nav class="main-nav" aria-label="Menu utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#papan-pengumuman" aria-current="page">Papan Pengumuman</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="welcome" id="beranda" aria-labelledby="welcome-title">
+      <p>Assalamu'alaikum warahmatullahi wabarakatuh</p>
+      <h1 id="welcome-title">Selamat datang di Masjid Meulayo</h1>
+      <p class="intro">Informasi dan kabar terbaru untuk jamaah Masjid Meulayo.</p>
+    </section>
+
+    <section class="announcements" id="papan-pengumuman" aria-labelledby="announcements-title">
+      <div class="section-heading">
+        <h2 id="announcements-title">Papan Pengumuman</h2>
+        <p>Informasi terbaru untuk jamaah dan masyarakat.</p>
+      </div>
+      <div class="empty-state" role="status">
+        <div class="notice-icon" aria-hidden="true">▤</div>
+        <h3>Belum ada pengumuman</h3>
+        <p>Pengumuman baru akan ditampilkan di halaman ini.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Masjid Meulayo</footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

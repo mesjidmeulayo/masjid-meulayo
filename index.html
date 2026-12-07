@@ -43,12 +43,19 @@ main{flex:1;padding:24px 16px 68px}
 .btn{display:inline-block;padding:9px 16px;border-radius:7px;font-weight:bold;font-size:13px;margin:14px 8px 0 0;background:var(--gold);color:#183526;border:0;cursor:pointer}
 .btn-outline{border:1px solid #fff;color:#fff;background:transparent}
 
-/* Masjid Card di Beranda */
-.home-card-wrap{max-width:540px;margin:20px auto 0}
+/* Jadwal Salat di Beranda */
+.home-prayer-wrap{margin-top:20px}
+.home-prayer-head{text-align:center;margin-bottom:12px}
+.home-prayer-head small{color:#a27c32;font-weight:bold;letter-spacing:2px;font-size:11px}
+.home-prayer-head h2{color:var(--green);font-family:Georgia,serif;font-size:22px;margin-top:2px}
+.home-donate-wrap{max-width:540px;margin:16px auto 0}
+
+/* Masjid Card */
+.card-slot-wrap{max-width:540px;margin:20px auto 0}
 .masjid-card{background:linear-gradient(160deg,#083d2c,#05281d);color:#fff;border-radius:16px;padding:22px;box-shadow:0 10px 24px #00000024;border:1px solid #d6b56d44}
 .masjid-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .masjid-badge{background:#ffffff14;border:1px solid #ffffff2b;color:#e9f1ec;font-size:11.5px;font-weight:bold;padding:4px 10px;border-radius:999px}
-.masjid-card h2{font-family:Georgia,serif;font-size:24px;letter-spacing:1px;color:#fff;margin-bottom:4px}
+.masjid-card h2{font-family:Georgia,serif;font-size:21px;letter-spacing:.6px;color:#fff;margin-bottom:4px;line-height:1.25}
 .masjid-addr{font-size:13px;color:#d6e4dc;margin-bottom:16px}
 .masjid-id-box{border:1px dashed #d6b56d88;background:#ffffff0d;border-radius:12px;padding:14px;margin-bottom:16px}
 .masjid-id-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
@@ -66,7 +73,7 @@ main{flex:1;padding:24px 16px 68px}
 .masjid-actions{display:flex;flex-direction:column;gap:10px}
 .btn-map{display:block;width:100%;text-align:center;padding:11px 16px;border-radius:10px;background:#e4be73;color:#182b22;font-weight:bold;font-size:13.5px}
 .btn-osm{display:block;width:100%;text-align:center;padding:10px 16px;border-radius:10px;background:#204235;color:#eef5f0;border:1px solid #ffffff2e;font-weight:bold;font-size:13px}
-.btn-donate-full{display:block;width:100%;text-align:center;padding:12px 16px;border-radius:10px;background:#e4be73;color:#182b22;font-weight:bold;font-size:14px;margin-top:14px;box-shadow:var(--shadow)}
+.btn-donate-full{display:block;width:100%;text-align:center;padding:12px 16px;border-radius:10px;background:#e4be73;color:#182b22;font-weight:bold;font-size:14px;box-shadow:var(--shadow)}
 
 .head{text-align:center;margin-bottom:20px}
 .head small{color:#a27c32;font-weight:bold;letter-spacing:2px;font-size:11px}
@@ -212,7 +219,6 @@ footer small{display:block;margin-top:4px;color:#aebdb3;font-size:11px}
 <nav class="tab-nav" id="tabNav" aria-label="Navigasi bagian">
 <button class="tab-btn active" type="button" data-section="home" onclick="openSection(event,'home')">BERANDA</button>
 <button class="tab-btn" type="button" data-section="profil" onclick="openSection(event,'profil')">PROFIL</button>
-<button class="tab-btn" type="button" data-section="jadwal" onclick="openSection(event,'jadwal')">JADWAL SALAT</button>
 <button class="tab-btn" type="button" data-section="kegiatan" onclick="openSection(event,'kegiatan')">AGENDA</button>
 <button class="tab-btn" type="button" data-section="kisah" onclick="openSection(event,'kisah')">KISAH ISLAMI</button>
 <button class="tab-btn" type="button" data-section="galeri" onclick="openSection(event,'galeri')">GALERI</button>
@@ -233,18 +239,62 @@ footer small{display:block;margin-top:4px;color:#aebdb3;font-size:11px}
 <h1>Rumah Ibadah,<br>Pusat Persatuan Umat</h1>
 <p>Website resmi Masjid Jamik Al-Munawwarah Meulayo, Aceh Besar. Mari bersama memakmurkan masjid dan mempererat ukhuwah.</p>
 <a class="btn" href="#profil" onclick="openSection(event,'profil')">Profil Masjid</a>
-<a class="btn btn-outline" href="#jadwal" onclick="openSection(event,'jadwal')">Jadwal Salat</a>
+<a class="btn btn-outline" href="#home-jadwal" onclick="scrollToHomePrayer(event)">Jadwal Salat</a>
 </div>
 </div>
 
-<div class="home-card-wrap">
+<div class="home-prayer-wrap" id="home-jadwal">
+<div class="home-prayer-head"><small>WAKTU IBADAH</small><h2>Jadwal Salat</h2></div>
+<div class="prayer-box">
+<div class="prayer-meta">
+<div class="prayer-loc">📍 Blang Bintang, Aceh Besar, Aceh</div>
+<div class="prayer-date" id="prayerGregorian">Memuat tanggal...</div>
+<div class="prayer-hijri" id="prayerHijri">Memuat tanggal Hijriah...</div>
+</div>
+<div class="prayer-grid" id="prayerGrid"><div class="empty">Mengambil jadwal salat...</div></div>
+<div class="next-box">
+<small>SALAT BERIKUTNYA</small>
+<strong id="nextPrayerName">Memuat...</strong>
+<strong class="countdown" id="prayerCountdown">--:--:--</strong>
+<small id="nextPrayerTime">Menunggu data</small>
+</div>
+<div class="prayer-foot">
+<span id="prayerStatus" aria-live="polite">Menghubungkan...</span>
+<button class="prayer-refresh" id="refreshPrayer" type="button" onclick="loadPrayerTimes()">↻ Perbarui</button>
+</div>
+</div>
+</div>
+
+<div class="home-donate-wrap">
+<a class="btn-donate-full" href="#donasi" onclick="openSection(event,'donasi')">🤲 Donasi Sekarang</a>
+</div>
+</section>
+
+<section class="panel" id="profil">
+<div class="about-box">
+<img class="about-img" src="masjid-samping.webp" alt="Masjid Jamik Al-Munawwarah Meulayo" loading="lazy">
+<div>
+<div class="eyebrow">TENTANG KAMI</div>
+<h3>Masjid Jamik Al-Munawwarah Meulayo</h3>
+<p>Pusat ibadah dan kegiatan keagamaan masyarakat Kemukiman Meulayo, Kec. Blang Bintang, Kab. Aceh Besar.</p>
+<p>Wadah pembinaan generasi muda, pengajian, pendidikan Islam, dan kepedulian sosial jamaah.</p>
+<a class="btn" href="#kegiatan" onclick="openSection(event,'kegiatan')">Lihat Agenda</a>
+</div>
+</div>
+<div class="mini-grid">
+<div class="mini-card"><h3>🕌 Visi</h3><p>Pusat ibadah, pendidikan, persatuan, dan kemaslahatan umat.</p></div>
+<div class="mini-card"><h3>📖 Pendidikan</h3><p>Pengajian rutin, pembinaan remaja, dan pendidikan Islam.</p></div>
+<div class="mini-card"><h3>🤝 Kebersamaan</h3><p>Memperkuat ukhuwah dan kepedulian sosial masyarakat.</p></div>
+</div>
+
+<div class="card-slot-wrap">
 <div class="masjid-card">
 <div class="masjid-badges">
 <span class="masjid-badge">✦ Masjid Jami</span>
 <span class="masjid-badge">🏛 Berdiri 1975</span>
 <span class="masjid-badge">◈ Wakaf</span>
 </div>
-<h2>MEULAYO</h2>
+<h2>MASJID JAMIK AL-MUNAWWARAH MEULAYO</h2>
 <p class="masjid-addr">Gampong Cot Geundreut, Kemukiman Meulayo, Kec. Blang Bintang</p>
 
 <div class="masjid-id-box">
@@ -266,48 +316,6 @@ footer small{display:block;margin-top:4px;color:#aebdb3;font-size:11px}
 <a class="btn-map" href="https://maps.app.goo.gl/FZfgqK8z3i5vnSxj7" target="_blank" rel="noopener noreferrer">➤ Petunjuk Arah</a>
 <a class="btn-osm" href="https://www.openstreetmap.org/?mlat=5.55&mlon=95.4167#map=16/5.5500/95.4167" target="_blank" rel="noopener noreferrer">• OpenStreetMap</a>
 </div>
-</div>
-
-<a class="btn-donate-full" href="#donasi" onclick="openSection(event,'donasi')">🤲 Donasi Sekarang</a>
-</div>
-</section>
-
-<section class="panel" id="profil">
-<div class="about-box">
-<img class="about-img" src="masjid-samping.webp" alt="Masjid Jamik Al-Munawwarah Meulayo" loading="lazy">
-<div>
-<div class="eyebrow">TENTANG KAMI</div>
-<h3>Masjid Jamik Al-Munawwarah Meulayo</h3>
-<p>Pusat ibadah dan kegiatan keagamaan masyarakat Kemukiman Meulayo, Kec. Blang Bintang, Kab. Aceh Besar.</p>
-<p>Wadah pembinaan generasi muda, pengajian, pendidikan Islam, dan kepedulian sosial jamaah.</p>
-<a class="btn" href="#kegiatan" onclick="openSection(event,'kegiatan')">Lihat Agenda</a>
-</div>
-</div>
-<div class="mini-grid">
-<div class="mini-card"><h3>🕌 Visi</h3><p>Pusat ibadah, pendidikan, persatuan, dan kemaslahatan umat.</p></div>
-<div class="mini-card"><h3>📖 Pendidikan</h3><p>Pengajian rutin, pembinaan remaja, dan pendidikan Islam.</p></div>
-<div class="mini-card"><h3>🤝 Kebersamaan</h3><p>Memperkuat ukhuwah dan kepedulian sosial masyarakat.</p></div>
-</div>
-</section>
-
-<section class="panel" id="jadwal">
-<div class="head"><small>WAKTU IBADAH</small><h2>Jadwal Salat</h2><p>Blang Bintang, Aceh Besar (Kemenag RI - Metode 20).</p></div>
-<div class="prayer-box">
-<div class="prayer-meta">
-<div class="prayer-loc">📍 Blang Bintang, Aceh Besar, Aceh</div>
-<div class="prayer-date" id="prayerGregorian">Memuat tanggal...</div>
-<div class="prayer-hijri" id="prayerHijri">Memuat tanggal Hijriah...</div>
-</div>
-<div class="prayer-grid" id="prayerGrid"><div class="empty">Mengambil jadwal salat...</div></div>
-<div class="next-box">
-<small>SALAT BERIKUTNYA</small>
-<strong id="nextPrayerName">Memuat...</strong>
-<strong class="countdown" id="prayerCountdown">--:--:--</strong>
-<small id="nextPrayerTime">Menunggu data</small>
-</div>
-<div class="prayer-foot">
-<span id="prayerStatus" aria-live="polite">Menghubungkan...</span>
-<button class="prayer-refresh" id="refreshPrayer" type="button" onclick="loadPrayerTimes()">↻ Perbarui</button>
 </div>
 </div>
 </section>
@@ -436,7 +444,7 @@ footer small{display:block;margin-top:4px;color:#aebdb3;font-size:11px}
 <script>
 const WHATSAPP="6285206648762";
 const PRAYER_CONFIG={latitude:5.55,longitude:95.4167,method:20,school:0,timezone:"Asia/Jakarta"};
-const SECTIONS=["home","profil","jadwal","kegiatan","kisah","galeri","keuangan","donasi","kontak"];
+const SECTIONS=["home","profil","kegiatan","kisah","galeri","keuangan","donasi","kontak"];
 let prayerTarget=null;
 
 function setNav(open){
@@ -456,6 +464,12 @@ function openSection(e,id){
  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.toggle("active",b.dataset.section===id));
  setNav(false);
  window.scrollTo({top:0,behavior:"smooth"});
+}
+function scrollToHomePrayer(e){
+ if(e)e.preventDefault();
+ openSection(null,"home");
+ const target=document.getElementById("home-jadwal");
+ if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function escapeHTML(v){
  return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

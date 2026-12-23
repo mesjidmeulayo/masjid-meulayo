@@ -162,7 +162,7 @@ margin-top:10px
 .head h2{color:var(--green);font-family:Georgia,serif;font-size:25px;margin:3px 0}
 .head p{color:var(--muted);font-size:13.5px}
 .about-box{display:grid;grid-template-columns:280px 1fr;gap:22px;align-items:center;background:white;padding:20px;border-radius:var(--radius);box-shadow:var(--shadow)}
-.about-img{width:100%;height:210px;object-fit:cover;border-radius:10px}
+.about-img{width:100%;height:210px;object-fit:contain;background:var(--green);border-radius:10px}
 .about-box h3{font-family:Georgia,serif;color:var(--green);font-size:21px;margin:6px 0 8px}
 .about-box p{font-size:13.5px;color:#56645c;margin-bottom:8px}
 .mini-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
@@ -242,6 +242,7 @@ th{background:var(--green);color:#fff}
 .donation>p{max-width:640px;margin:auto;color:#e5eee8;font-size:13px}
 .donation-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px;text-align:left}
 .donation-card{background:#ffffff12;border:1px solid #ffffff40;border-radius:9px;padding:14px;display:flex;flex-direction:column}
+.donation-photo{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--green);border-radius:7px;margin-bottom:10px}
 .donation-card h3{font-size:15px;color:var(--gold)}
 .donation-card p{font-size:12px;color:#edf3ee;margin:4px 0}
 .bank-detail{margin:8px 0;padding:10px;background:#ffffff14;border-radius:7px;flex:1}
@@ -364,7 +365,7 @@ footer small{display:block;margin-top:4px;color:#aebdb3;font-size:11px}
 
 <section class="panel" id="profil">
 <div class="about-box">
-<img class="about-img" src="masjid-depan-senja.webp" alt="Masjid Jamik Al-Munawwarah Meulayo saat senja" loading="lazy">
+<img class="about-img" src="uploads/1798017332938.jpg" alt="Poster musyawarah pembentukan struktur Pemuda Kemukiman Meulayo periode 2026-2029" loading="lazy">
 <div>
 <div class="eyebrow">TENTANG KAMI</div>
 <h3>Masjid Jamik Al-Munawwarah Meulayo</h3>
@@ -451,6 +452,7 @@ footer small{display:block;margin-top:4px;color:#aebdb3;font-size:11px}
 <p>Salurkan dukungan terbaik Anda untuk Masjid Jamik Al-Munawwarah Meulayo.</p>
 <div class="donation-options">
 <article class="donation-card">
+<img class="donation-photo" src="uploads/1798017332938.jpg" alt="Poster musyawarah pembentukan struktur Pemuda Kemukiman Meulayo periode 2026-2029" loading="lazy">
 <h3>🤲 Infak Umum</h3>
 <p>Kebutuhan operasional dan kemaslahatan masjid.</p>
 <div class="bank-detail">
@@ -461,6 +463,7 @@ footer small{display:block;margin-top:4px;color:#aebdb3;font-size:11px}
 <button class="donation-confirm" type="button" onclick="waConfirm('Infak Umum')">Konfirmasi WA</button>
 </article>
 <article class="donation-card">
+<img class="donation-photo" src="uploads/1798017332938.jpg" alt="Poster musyawarah pembentukan struktur Pemuda Kemukiman Meulayo periode 2026-2029" loading="lazy">
 <h3>🌱 Wakaf</h3>
 <p>Pengelolaan wakaf untuk kemaslahatan masjid.</p>
 <div class="bank-detail">
